@@ -1,3 +1,9 @@
+/**
+ * Storybook preview configuration file.
+ *
+ * Configures how individual component stories render and behave within the
+ * Storybook preview pane.
+ */
 import { DOCS_RENDERED, STORY_RENDERED } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 

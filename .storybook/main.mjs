@@ -1,3 +1,9 @@
+/**
+ * Storybook project configuration file.
+ *
+ * Defines project setup—story globs, enabled addons, framework/builder options,
+ * and server/build configuration.
+ */
 const config = {
   stories: [
     "../storybook/stories/**/*.stories.js",

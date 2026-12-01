@@ -182,7 +182,7 @@ export const MultipleLinks = {
     ...Default.args,
     content: "This card contains multiple links.",
   },
-  tags: ["beta"],
+  tags: ["wip"],
   render: (args) => {
     const template = compileTemplate(cardMultipleLinksTemplate);
     return template(args);
