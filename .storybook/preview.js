@@ -19,6 +19,9 @@ export default {
   parameters: {
     docs: {
       codePanel: true,
+      source: {
+        excludeDecorators: true,
+      },
     },
     options: {
       storySort: {
