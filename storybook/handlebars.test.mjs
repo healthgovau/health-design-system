@@ -37,6 +37,43 @@ test("default card renders its configured and updated card data", async () => {
   assert.match(updated, /class="health-card__link" href="#">Updated title<\/a>/);
 });
 
+test("card variant notes are available to the notes panel", async () => {
+  const { NotClickable, Borderless } = await server.ssrLoadModule(
+    "/storybook/stories/03-Components/card.stories.js",
+  );
+  assert.equal(
+    NotClickable.parameters.notes.trim(),
+    "This card variant removes click focus from the whole card. This is to accommodate multiple links.",
+  );
+  assert.equal(
+    Borderless.parameters.notes.trim(),
+    "This card variant removes border and padding. The card operates as a container for elements without the visual prominence. Combining with `health-card--clickable` allows the whole card to remain clickable.",
+  );
+});
+
+test("spacing variant notes are available to the notes panel", async () => {
+  const { Default, StandardGap, StandardGapMobileOnly, StandardGapBottom } =
+    await server.ssrLoadModule(
+      "/storybook/stories/03-Components/spacing.stories.js",
+    );
+  assert.equal(
+    Default.parameters.notes.trim(),
+    "Default spacing applied to the body.",
+  );
+  assert.equal(
+    StandardGap.parameters.notes.trim(),
+    "Applies a gap above the content.",
+  );
+  assert.equal(
+    StandardGapMobileOnly.parameters.notes.trim(),
+    "Used on mobile when the grid stacks",
+  );
+  assert.equal(
+    StandardGapBottom.parameters.notes.trim(),
+    "Used on mobile when the grid stacks",
+  );
+});
+
 test("nested variant contexts retain default image attributes", async () => {
   const html = await renderStory("image", "BorderLink");
   assert.match(html, /class="image--link image--border"/);

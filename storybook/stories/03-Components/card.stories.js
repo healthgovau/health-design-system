@@ -5,6 +5,8 @@ import cardNoImageTemplate from "../../../source/templates/03-Components/card/ca
 import cardNoClickTemplate from "../../../source/templates/03-Components/card/card--no-click.hbs?raw";
 import cardContactTemplate from "../../../source/templates/03-Components/card/card--contact.hbs?raw";
 import cardMultipleLinksTemplate from "../../../source/templates/03-Components/card/card--multiple-links.hbs?raw";
+import notClickableNotes from "./card--not-clickable.notes.md?raw";
+import borderlessNotes from "./card--borderless.notes.md?raw";
 
 export default {
   title: "Components/Card",
@@ -45,6 +47,9 @@ export const CardWithoutImage = {
 
 export const NotClickable = {
   name: "Not clickable",
+  parameters: {
+    notes: notClickableNotes,
+  },
   args: {
     ...Default.args,
   },
@@ -56,6 +61,9 @@ export const NotClickable = {
 
 export const Borderless = {
   name: "Borderless",
+  parameters: {
+    notes: borderlessNotes,
+  },
   args: {
     ...Default.args,
     class: "health-card--borderless",

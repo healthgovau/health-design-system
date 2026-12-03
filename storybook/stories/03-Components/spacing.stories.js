@@ -1,6 +1,9 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import spacingTemplate from "../../../source/templates/03-Components/utilities/spacing/spacing.hbs?raw";
+import defaultNotes from "./spacing--default.notes.md?raw";
+import standardGapNotes from "./spacing--standard-gap.notes.md?raw";
+import stackedGapNotes from "./spacing--stacked-gap.notes.md?raw";
 
 export default {
   title: "Components/Utilities/Spacing",
@@ -12,12 +15,18 @@ export default {
 };
 
 export const Default = {
+  parameters: {
+    notes: defaultNotes,
+  },
   args: {
     modifier: "",
   },
 };
 
 export const StandardGap = {
+  parameters: {
+    notes: standardGapNotes,
+  },
   args: {
     ...Default.args,
     modifier: "standard-gap",
@@ -26,6 +35,9 @@ export const StandardGap = {
 
 export const StandardGapMobileOnly = {
   name: "Standard gap - Mobile only",
+  parameters: {
+    notes: stackedGapNotes,
+  },
   args: {
     ...Default.args,
     modifier: "standard-gap--mobile-only",
@@ -33,6 +45,9 @@ export const StandardGapMobileOnly = {
 };
 
 export const StandardGapBottom = {
+  parameters: {
+    notes: stackedGapNotes,
+  },
   args: {
     ...Default.args,
     modifier: "standard-gap--bottom",
