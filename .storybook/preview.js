@@ -36,6 +36,7 @@ export default {
           "Products Using It",
           "Base",
           "Components",
+          ["Content Page"],
         ],
         // locales: "",
       },

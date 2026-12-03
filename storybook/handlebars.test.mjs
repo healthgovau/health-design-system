@@ -154,3 +154,56 @@ test("partial registrations are local to each compiled template", () => {
     /partial @example could not be found/,
   );
 });
+
+test("content page renders its components with explicit page data", async () => {
+  const stories = await server.ssrLoadModule(
+    "/storybook/stories/07-Templates/content-page.stories.js",
+  );
+  const html = stories.default.render(stories.Default.args);
+  for (const fragment of [
+    "Skip to main content",
+    'src="/images/logo.svg"',
+    "<h1>Tyrannosaurus</h1>",
+    "On this page",
+    "Accordion title",
+    'class="health-figure',
+    "Comparison of dinosaur sizes",
+    'class="health-file"',
+    "More than 20 almost-complete t rex skeletons",
+    "Transcript",
+    "Tyrannosaurus factsheet",
+    "Tyrannosaurus video",
+    "Dinosaur containment hotline",
+    'class="health-dl"',
+    "Long bone circumference and weight",
+    'class="health-footnotes',
+    'class="health-book-nav',
+    'class="health-separator"',
+    "health-field--inline",
+    'class="au-side-nav"',
+    "Is there anything wrong with this page?",
+    'class="au-footer',
+    "Back to top",
+  ]) {
+    assert.ok(html.includes(fragment), `Missing page component: ${fragment}`);
+  }
+  assert.match(html, /data-src="\/images\/picsum-20-1865x1319.jpg"/);
+  assert.match(html, /data-src="https:\/\/picsum.photos\/id\/867\/800\/450"/);
+  assert.match(html, /width="800" height="450"/);
+
+  const updated = stories.default.render({
+    ...stories.Default.args,
+    subheader: { title: "Updated page", summary: "Updated summary" },
+    image: { url: "/updated.jpg", width: 320, height: 180, ratio: 56.25 },
+    inlineReferenceVideo: {
+      image: { url: "/video-preview.jpg", width: 640, height: 360, ratio: 56.25 },
+    },
+  });
+  assert.match(updated, /<h1>Updated page<\/h1>/);
+  assert.match(updated, /width="320" height="180" data-src="\/updated.jpg"/);
+  assert.match(
+    updated,
+    /width="640" height="360" data-src="\/video-preview.jpg"/,
+  );
+  assert.doesNotThrow(() => stories.default.render(stories.WithQuickExit.args));
+});

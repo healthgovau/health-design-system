@@ -20,6 +20,7 @@ export const Default = {
       width: 800,
       height: 450,
       ratio: 56.25,
+      modifier: "",
     },
   },
 };
