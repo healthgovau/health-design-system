@@ -4,7 +4,7 @@ import mainNavTemplate from "../../../source/templates/06-Navigation/main-nav/ma
 import mainNavDropDownTemplate from "../../../source/templates/06-Navigation/main-nav/main-nav--drop-down.hbs?raw";
 
 export default {
-  title: "Navigation/Main navigation",
+  title: "Components/Navigation/Main navigation",
   parameters: { layout: "fullscreen" },
   decorators: [fullPageDecorator],
   render: (args) => {

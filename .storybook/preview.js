@@ -25,7 +25,7 @@ export default {
     },
     options: {
       storySort: {
-        // method: "",
+        method: "alphabetical",
         order: [
           "Home",
           "Who should use it?",
@@ -35,10 +35,7 @@ export default {
           "Colours and variables",
           "Products Using It",
           "Base",
-          "Typography",
-          "Navigation",
           "Components",
-          "Layouts",
         ],
         // locales: "",
       },

@@ -4,7 +4,7 @@ import sideNavTemplate from "../../../source/templates/06-Navigation/side-nav/si
 import sideNavAccordionTemplate from "../../../source/templates/06-Navigation/side-nav/side-nav--accordion.hbs?raw";
 
 export default {
-  title: "Navigation/Side navigation",
+  title: "Components/Navigation/Side navigation",
   decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(sideNavTemplate);

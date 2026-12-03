@@ -5,7 +5,7 @@ import paragraphSource from "../../../source/templates/02-Typography/paragraph/p
 const renderParagraph = Handlebars.compile(paragraphSource);
 
 export default {
-  title: "Typography/Paragraph",
+  title: "Components/Typography/Paragraph",
   decorators: [componentDecorator],
   argTypes: {
     name: {

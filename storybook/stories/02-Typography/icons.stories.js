@@ -5,7 +5,7 @@ import iconsSource from "../../../source/templates/02-Typography/icons/icons.hbs
 const renderIcons = compileTemplate(iconsSource);
 
 export default {
-  title: "Typography/Icons",
+  title: "Components/Typography/Icons",
   decorators: [componentDecorator],
   render: (args) => renderIcons(args),
 };

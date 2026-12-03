@@ -5,7 +5,7 @@ import abbreviationsTemplate from "../../../source/templates/02-Typography/abbre
 const renderAbbreviations = compileTemplate(abbreviationsTemplate);
 
 export default {
-  title: "Typography/Abbreviations",
+  title: "Components/Typography/Abbreviations",
   decorators: [componentDecorator],
   render: (args) => renderAbbreviations(args),
 };

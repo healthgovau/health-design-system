@@ -4,7 +4,7 @@ import tabsTemplate from "../../../source/templates/06-Navigation/tabs/tabs.hbs?
 import tabsMobileScrollTemplate from "../../../source/templates/06-Navigation/tabs/tabs--mobile-scroll.hbs?raw";
 
 export default {
-  title: "Navigation/Tabs",
+  title: "Components/Navigation/Tabs",
   decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(tabsTemplate);

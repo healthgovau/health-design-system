@@ -12,7 +12,7 @@ import bandStatisticsTemplate from "../../../source/templates/04-Layouts/band/ba
 import bandVideoListingTemplate from "../../../source/templates/04-Layouts/band/band--video-listing.hbs?raw";
 
 export default {
-  title: 'Layouts/Band',
+  title: 'Components/Layouts/Band',
   decorators: [fullPageDecorator],
   parameters: {
     layout: "fullscreen",

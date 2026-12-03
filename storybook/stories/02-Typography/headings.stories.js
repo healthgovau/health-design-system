@@ -5,7 +5,7 @@ import headingsSource from "../../../source/templates/02-Typography/headings/hea
 const renderHeadings = compileTemplate(headingsSource);
 
 export default {
-  title: "Typography/Headings",
+  title: "Components/Typography/Headings",
   decorators: [componentDecorator],
   render: (args) => renderHeadings(args),
 };
