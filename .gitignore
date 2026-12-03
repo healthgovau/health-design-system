@@ -25,6 +25,7 @@ source/sass/vendors/govau-ds.scss
 
 # Storybook proof of concept build.
 /storybook-static/
+debug-storybook.log
 
 # Build output.
 /dist
