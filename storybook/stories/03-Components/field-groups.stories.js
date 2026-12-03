@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import fieldGroupsTemplate from "../../../source/templates/03-Components/metadata/field-groups/field-groups.hbs?raw";
 
 export default {
   title: "Components/Metadata/Field groups",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(fieldGroupsTemplate);
     return template(args);

@@ -1,5 +1,5 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import listingTemplate from "../../../source/templates/03-Components/listing/listing.hbs?raw";
 import listingCompactTemplate from "../../../source/templates/03-Components/listing/listing--compact.hbs?raw";
 import listingPublicationTemplate from "../../../source/templates/03-Components/listing/_listing-publication.hbs?raw";
@@ -7,7 +7,7 @@ import listingVideoTemplate from "../../../source/templates/03-Components/listin
 
 export default {
   title: "Components/Listing",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(listingTemplate);
     return template(args);

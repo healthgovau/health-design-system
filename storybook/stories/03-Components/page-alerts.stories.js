@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import pageAlertsTemplate from "../../../source/templates/03-Components/page-alerts/page-alerts.hbs?raw";
 
 export default {
   title: "Components/Page alerts",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(pageAlertsTemplate);
     return template(args);

@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import calloutTemplate from "../../../source/templates/03-Components/callout/callout.hbs?raw";
 import calloutSimpleTemplate from "../../../source/templates/03-Components/callout/callout--simple.hbs?raw";
 
 export default {
   title: "Components/Callout",
-  decorators,
+  decorators: [componentDecorator],
   argTypes: {
     content: { control: "text" },
     modifier: { control: "text" },

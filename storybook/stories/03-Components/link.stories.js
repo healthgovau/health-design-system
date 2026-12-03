@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import linkTemplate from "../../../source/templates/03-Components/link/link.hbs?raw";
 import linkCallToActionListTemplate from "../../../source/templates/03-Components/link/link--call-to-action-list.hbs?raw";
 
 export default {
   title: "Components/Link",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(linkTemplate);
     return template(args);

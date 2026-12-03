@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import inpageNavTemplate from "../../../style-guide/components/01-components/navigation/inpage-nav/inpage-nav.hbs?raw";
 import inpageNavDynamicTemplate from "../../../style-guide/components/01-components/navigation/inpage-nav/inpage-nav--dynamic.hbs?raw";
 
 export default {
   title: "Navigation/Inpage navigation",
-  decorators,
+  decorators: [componentDecorator],
 };
 
 export const Default = {

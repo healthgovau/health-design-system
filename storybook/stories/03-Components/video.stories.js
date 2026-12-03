@@ -1,12 +1,12 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 // import videoConfig from "../../../source/templates/03-Components/video/video.config.json";
 import videoTemplate from "../../../source/templates/03-Components/video/video.hbs?raw";
 import videoPreviewTemplate from "../../../source/templates/03-Components/video/video--preview.hbs?raw";
 
 export default {
   title: "Components/Video",
-  decorators,
+  decorators: [componentDecorator],
 };
 
 export const Default = {

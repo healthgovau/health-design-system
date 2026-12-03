@@ -1,12 +1,12 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { fullPageDecorator } from "../../decorators";
 import mainNavTemplate from "../../../source/templates/06-Navigation/main-nav/main-nav.hbs?raw";
 import mainNavDropDownTemplate from "../../../source/templates/06-Navigation/main-nav/main-nav--drop-down.hbs?raw";
 
 export default {
   title: "Navigation/Main navigation",
   parameters: { layout: "fullscreen" },
-  decorators,
+  decorators: [fullPageDecorator],
   render: (args) => {
     const template = compileTemplate(mainNavTemplate);
     return template(args);

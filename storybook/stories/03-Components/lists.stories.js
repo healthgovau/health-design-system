@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import listsTemplate from "../../../source/templates/03-Components/lists/lists.hbs?raw";
 import listsDefinitionListTemplate from "../../../source/templates/03-Components/lists/lists--definition-list.hbs?raw";
 
 export default {
   title: "Components/Lists",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(listsTemplate);
     return template(args);

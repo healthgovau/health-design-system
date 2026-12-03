@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import fieldTemplate from "../../../source/templates/03-Components/metadata/field/field.hbs?raw";
 import fieldIconsTemplate from "../../../source/templates/03-Components/metadata/field/field--icons.hbs?raw";
 
 export default {
   title: "Components/Metadata/Field",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(fieldTemplate);
     return template(args);

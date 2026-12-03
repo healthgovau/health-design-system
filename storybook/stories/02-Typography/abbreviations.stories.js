@@ -1,12 +1,12 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import abbreviationsTemplate from "../../../source/templates/02-Typography/abbreviations/abbreviations.hbs?raw";
 
 const renderAbbreviations = compileTemplate(abbreviationsTemplate);
 
 export default {
   title: "Typography/Abbreviations",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => renderAbbreviations(args),
 };
 

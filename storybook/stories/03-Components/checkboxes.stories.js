@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import checkboxesTemplate from "../../../source/templates/03-Components/form-controls/checkboxes/checkboxes.hbs?raw";
 
 export default {
   title: "Components/Form controls/Checkboxes",
-  decorators,
+  decorators: [componentDecorator],
   argTypes: {
     error: { control: "boolean" },
     checkboxes: { control: "object" },

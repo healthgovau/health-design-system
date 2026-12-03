@@ -1,5 +1,5 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import cardTemplate from "../../../source/templates/03-Components/card/card.hbs?raw";
 import cardNoImageTemplate from "../../../source/templates/03-Components/card/card--no-image.hbs?raw";
 import cardNoClickTemplate from "../../../source/templates/03-Components/card/card--no-click.hbs?raw";
@@ -8,7 +8,7 @@ import cardMultipleLinksTemplate from "../../../source/templates/03-Components/c
 
 export default {
   title: "Components/Card",
-  decorators,
+  decorators: [componentDecorator],
   argTypes: {
     class: { control: "text" },
     title: { control: "text" },

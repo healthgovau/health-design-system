@@ -1,5 +1,5 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import stepIndicatorTemplate from "../../../source/templates/03-Components/step-indicator/step-indicator.hbs?raw";
 import stepIndicatorProgressTemplate from "../../../source/templates/03-Components/step-indicator/step-indicator--progress.hbs?raw";
 import numberedNotes from "./step-indicator--numbered.notes.md?raw";
@@ -7,7 +7,7 @@ import progressNotes from "./step-indicator--progress.notes.md?raw";
 
 export default {
   title: "Components/Step indicator",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(stepIndicatorTemplate);
     return template(args);

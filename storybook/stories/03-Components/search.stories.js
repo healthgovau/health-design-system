@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import searchTemplate from "../../../source/templates/03-Components/search/search.hbs?raw";
 
 export default {
   title: "Components/Search",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(searchTemplate);
     return template(args);

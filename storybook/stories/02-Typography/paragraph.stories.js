@@ -1,12 +1,12 @@
 import Handlebars from "handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import paragraphSource from "../../../source/templates/02-Typography/paragraph/paragraph.hbs?raw";
 
 const renderParagraph = Handlebars.compile(paragraphSource);
 
 export default {
   title: "Typography/Paragraph",
-  decorators,
+  decorators: [componentDecorator],
   argTypes: {
     name: {
       control: "text",

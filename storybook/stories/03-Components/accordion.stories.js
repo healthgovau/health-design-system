@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import accordionTemplate from '../../../source/templates/03-Components/accordion/accordion.hbs?raw';
 
 export default {
   title: 'Components/Accordion',
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(accordionTemplate);
     return template(args);

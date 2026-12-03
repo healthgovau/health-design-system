@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import loadingTemplace from "../../../source/templates/03-Components/_loading/loading.hbs?raw";
 
 export default {
   title: "Components/Loading",
   tags: ["wip"],
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(loadingTemplace);
     return template(args);

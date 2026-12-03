@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import spacingTemplate from "../../../source/templates/03-Components/utilities/spacing/spacing.hbs?raw";
 
 export default {
   title: "Components/Utilities/Spacing",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(spacingTemplate);
     return template(args);

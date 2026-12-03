@@ -1,12 +1,12 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import headingsSource from "../../../source/templates/02-Typography/headings/headings.hbs?raw";
 
 const renderHeadings = compileTemplate(headingsSource);
 
 export default {
   title: "Typography/Headings",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => renderHeadings(args),
 };
 

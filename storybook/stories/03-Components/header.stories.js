@@ -1,5 +1,5 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { fullPageDecorator } from "../../decorators";
 import headerTemplate from "../../../source/templates/03-Components/page-regions/header/header.hbs?raw";
 import headerWithSiteTitleTemplate from "../../../source/templates/03-Components/page-regions/header/01-header--with-site-title.hbs?raw";
 import headerSimpleTemplate from "../../../source/templates/03-Components/page-regions/header/02-header--simple.hbs?raw";
@@ -12,7 +12,7 @@ import headerDualLogoLockupTemplate from "../../../source/templates/03-Component
 export default {
   title: "Components/Page regions/Header",
   parameters: { layout: "fullscreen" },
-  decorators,
+  decorators: [fullPageDecorator],
   render: (args) => {
     const template = compileTemplate(headerTemplate);
     return template(args);

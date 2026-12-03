@@ -1,5 +1,5 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 
 import inlineReferenceTemplate from "../../../source/templates/03-Components/references/inline-reference/inline-reference.hbs?raw";
 import inlineReferenceContactTemplate from "../../../source/templates/03-Components/references/inline-reference/inline-reference--contact.hbs?raw";
@@ -7,7 +7,7 @@ import inlineReferenceVideoTemplate from "../../../source/templates/03-Component
 
 export default {
   title: "Components/References/Inline reference",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(inlineReferenceTemplate);
     return template(args);

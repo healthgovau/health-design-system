@@ -1,9 +1,10 @@
 import { compileTemplate } from "../../handlebars";
+import { fullPageDecorator } from "../../decorators";
 import releaseStatusTemplate from "../../../source/templates/03-Components/release-status/release-status.hbs?raw";
 
 export default {
   title: "Components/Release status",
-  decorators: [(story) => `<div class="au-body au-grid">${story()}</div>`],
+  decorators: [fullPageDecorator],
   parameters: {
     layout: "fullscreen",
   },

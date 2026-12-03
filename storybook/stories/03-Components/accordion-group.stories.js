@@ -1,17 +1,10 @@
 import { compileTemplate } from "../../handlebars";
+import { componentDecorator } from "../../decorators";
 import accordionGroupTemplate from "../../../style-guide/components/01-components/accordions/accordion-group/accordion-group.hbs?raw";
 
 export default {
   title: "Components/Accordion Group",
-  decorators: [
-    (Story) => {
-      const decorator = document.createElement("div");
-      // Add CSS class names.
-      decorator.classList.add("au-body", "au-grid");
-      decorator.innerHTML = Story();
-      return decorator;
-    },
-  ],
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(accordionGroupTemplate);
     return template(args);

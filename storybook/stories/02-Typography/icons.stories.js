@@ -1,12 +1,12 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import iconsSource from "../../../source/templates/02-Typography/icons/icons.hbs?raw";
 
 const renderIcons = compileTemplate(iconsSource);
 
 export default {
   title: "Typography/Icons",
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => renderIcons(args),
 };
 

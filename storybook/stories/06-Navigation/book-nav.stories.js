@@ -1,10 +1,10 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import bookNavTemplate from "../../../source/templates/06-Navigation/book-nav/book-nav.hbs?raw";
 
 export default {
   title: 'Navigation/Book Nav',
-  decorators,
+  decorators: [componentDecorator],
   render: (args) => {
     const template = compileTemplate(bookNavTemplate);
     return template(args);

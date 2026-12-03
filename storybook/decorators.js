@@ -1,4 +1,4 @@
-const decorator = (Story) => `
+export const componentDecorator = (Story) => `
   <div class="au-body au-grid">
     <div class="container">
       <div class="row">
@@ -8,4 +8,4 @@ const decorator = (Story) => `
   </div>
 `;
 
-export default [decorator];
+export const fullPageDecorator = (Story) => `<div class="au-body au-grid">${Story()}</div>`;

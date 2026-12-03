@@ -1,11 +1,11 @@
 import { compileTemplate } from "../../handlebars";
-import decorators from "../../decorators";
+import { fullPageDecorator } from "../../decorators";
 import heroTemplate from "../../../source/templates/03-Components/page-regions/hero/hero.hbs?raw";
 
 export default {
   title: "Components/Page regions/Hero",
   parameters: { layout: "fullscreen" },
-  decorators,
+  decorators: [fullPageDecorator],
   render: (args) => {
     const template = compileTemplate(heroTemplate);
     return template(args);
