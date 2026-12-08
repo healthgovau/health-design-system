@@ -1,0 +1,28 @@
+{{> @skip }}
+
+{{> @release-status releaseStatus }}
+
+<div class="au-body">
+  {{> @header header }}
+  {{> @sub-header subheader}}
+
+  <div class="container health-content health-content--flush">
+    <div class="row">
+      {{> @band--cards-call-to-action bandCardsCallToAction }}
+      {{> @band--cards-image bandCardsImage }}
+      {{> @accordion-group accordionGroup }}
+      {{> @band--hotline bandHotline }}
+      {{> @band--featured bandFeatured }}
+      {{> @band--cards-resources bandCardsResources }}
+      {{> @band--statistics bandStatistics }}
+      {{> @band--video-listing bandVideoListing }}
+    </div>
+  </div>
+
+  {{> @something-wrong }}
+
+</div>
+
+{{> @footer }}
+
+{{> @back-to-top }}
