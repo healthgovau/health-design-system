@@ -1,17 +1,17 @@
-{{ render '@skip' }}
+{{> @skip }}
 
-{{ render '@release-status--launch' }}
+{{> @release-status releaseStatus }}
 
 <div class="au-body">
 
-  {{ render '@header' }}
-  {{> @sub-header }}
+  {{> @header header }}
+  {{> @sub-header subheader }}
 
   <div class="container health-content">
     <div class="row">
       <div class="col-sm-8">
-      
-        {{> @video }}
+
+        {{> @video video }}
       </div>
 
       <div class="col-sm-4">
@@ -31,7 +31,7 @@
           </div>
         </div>
         <p>
-          {{> @button--sticky }}
+          {{> @button button }}
         </p>
       </div>
 
@@ -40,8 +40,8 @@
     <h2>About the webinar</h2>
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque nulla id ut dolor minus voluptas, quidem nobis autem inventore impedit dolorum veritatis doloribus natus deserunt optio iusto ex sed minima!</p>
     <p>Dolorem veritatis obcaecati tempore corrupti ipsa ullam numquam commodi temporibus magni iusto molestias maxime non tempora expedita dolor maiores eligendi unde dicta quibusdam necessitatibus, laborum culpa ipsum. Cupiditate, ut soluta.</p>
-  
-    {{ render '@separator' }}
+
+    {{> @separator }}
 
     <div class="health-field health-field--inline">
       <div class="health-field__label">Tags:</div>
@@ -56,4 +56,4 @@
   </div>
 </div>
 
-{{ render '@footer' }}
+{{> @footer }}

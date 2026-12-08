@@ -1,11 +1,11 @@
-{{ render '@skip' }}
+{{> @skip }}
 
-{{ render '@release-status--launch' }}
+{{> @release-status releaseStatus }}
 
 <div class="au-body">
 
-  {{ render '@header' }}
-  {{> @sub-header }}
+  {{> @header header }}
+  {{> @sub-header subheader }}
 
   <div class="container health-content">
     <div class="row">
@@ -20,23 +20,23 @@
               <ul>
                 <li>{{checkboxes.label}} field is required.</li>
                 <li>{{textArea.label}} field is required.</li>
-                <li>{{textInput.label}} field is required.</li>
+                <li>{{textCounter.label}} field is required.</li>
               </ul>
             </div>
           {{/if}}
 
-          {{> @radios }}
+          {{> @radios radios }}
 
-          {{> @checkboxes }}
+          {{> @checkboxes checkboxes }}
 
-          {{> @select }}
+          {{> @select select }}
 
-          {{> @text-area--counter }}
+          {{> @text-area--counter textArea }}
 
-          {{> @text--counter }}
+          {{> @text--counter textCounter }}
 
           <div class="au-form__item">
-            {{> @button }}
+            {{> @button button }}
           </div>
 
         </form>
@@ -46,6 +46,6 @@
   </div>
 </div>
 
-{{ render '@footer' }}
+{{> @footer }}
 
 {{> @back-to-top }}
