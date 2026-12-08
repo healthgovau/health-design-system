@@ -63,7 +63,7 @@ The HDS can be added to a project as an npm package.
 npm install @health.gov.au/health-design-system
 ```
 
-You can generate a HTML version of Health Design System style guide in a project using the following cli command. The Style Guide will be located in the generated `hds_style_guide` directory and can be viewed by openning the `./style-guide/index.html` file in a browser.
+You can generate a HTML version of Health Design System style guide in a project using the following cli command. The Style Guide will be located in the generated `hds_style_guide` directory and can be viewed by opening the `./hds_style_guide/index.html` file in a browser.
 
 ```sh
 npx healthds build-guide
@@ -104,8 +104,8 @@ A command line tool is available if you installed the HDS as a npm package.
 
 | Command | Description |
 | --- | --- |
-| `npx healthsd build-guide` | Generates a statice HTML version of the HDS Style Guide in the current working directory. The Style Guide is create within the `health-style-guide` directory. |
-| `npx healthsd help` | Displays information on command usage. |
+| `npx healthds build-guide` | Copies the HTML version of the HDS Style Guide to the `hds_style_guide` directory in the current working directory. |
+| `npx healthds help` | Displays information on command usage. |
 
 ## Project structure
 
