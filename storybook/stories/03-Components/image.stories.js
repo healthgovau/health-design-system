@@ -14,42 +14,34 @@ export default {
 
 export const Default = {
   args: {
-    image: {
-      link: false,
-      url: "/images/picsum-20-1865x1319.jpg",
-      width: 800,
-      height: 450,
-      ratio: 56.25,
-      modifier: "",
-    },
+    link: false,
+    url: "/images/picsum-20-1865x1319.jpg",
+    width: 800,
+    height: 450,
+    ratio: 56.25,
+    modifier: "",
   },
 };
 
 export const Border = {
   args: {
-    image: {
-      ...Default.args.image,
-      modifier: "image--border",
-    },
+    ...Default.args,
+    modifier: "image--border",
   },
 };
 
 export const Link = {
   args: {
-    image: {
-      ...Default.args.image,
-      modifier: "image--link",
-      link: true,
-    },
+    ...Default.args,
+    modifier: "image--link",
+    link: true,
   },
 };
 
 export const BorderLink = {
   args: {
-    image: {
-      ...Default.args.image,
-      modifier: "image--border image--link",
-      link: true,
-    },
+    ...Default.args,
+    modifier: "image--border image--link",
+    link: true,
   },
 };
