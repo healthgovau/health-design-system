@@ -31,7 +31,7 @@ export const Default = {
       ...AccordionGroup.args,
     },
     backToTop: {
-      isVisible: false,
+      isVisible: true,
     },
     bookNav: {
       ...BookNav.args,

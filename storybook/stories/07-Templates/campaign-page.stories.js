@@ -21,7 +21,7 @@ export default {
 export const Default = {
   args: {
     backToTop: {
-      isVisible: false,
+      isVisible: true,
     },
     bandFeatured: {
       ...BandFeatured.args,

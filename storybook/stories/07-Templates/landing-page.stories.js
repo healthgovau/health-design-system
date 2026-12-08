@@ -28,6 +28,9 @@ export const Default = {
     accordionGroup: {
       ...AccordionGroup.args,
     },
+    backToTop: {
+      isVisible: true,
+    },
     bandCardsCallToAction: {
       ...BandCardsCallToAction.args,
     },

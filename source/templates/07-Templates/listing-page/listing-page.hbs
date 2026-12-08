@@ -1,21 +1,21 @@
-{{ render '@skip' }}
+{{> @skip }}
 
-{{ render '@release-status--launch' }}
+{{> @release-status releaseStatus }}
 
 <div class="au-body">
 
-  {{ render '@header' }}
-  {{> @sub-header }}
+  {{> @header header }}
+  {{> @sub-header subheader }}
 
   <div class="container health-content">
     <div class="row">
 
       <div class="col-sm-4 col-md-3">
-        {{ render '@filter' }}
-        {{ render '@facet' }}
-        {{ render '@facet' }}
-        {{ render '@facet' }}
-        {{ render '@facet' }}
+        {{> @filter }}
+        {{> @facet }}
+        {{> @facet }}
+        {{> @facet }}
+        {{> @facet }}
       </div>
 
       <div class="col-sm-8 col-md-9">
@@ -26,7 +26,7 @@
             <span class="au-display-xl au-display--inline">517</span> results
           </div>
           <form class="col-sm-8 col-md-9">
-            {{> @search }}
+            {{> @search search }}
           </form>
 
           <div class="col-xs-12 standard-gap">
@@ -44,17 +44,17 @@
           </div>
         </div>
 
-        {{ render '@listing' }}
-        {{ render '@pager' }}
+        {{> @listing listing }}
+        {{> @pager }}
       </div>
 
     </div>
   </div>
 
-  {{ render '@something-wrong' }}
+  {{> @something-wrong }}
 
 </div>
 
-{{ render '@footer' }}
+{{> @footer }}
 
-{{> @back-to-top }}
+{{> @back-to-top backToTop }}
