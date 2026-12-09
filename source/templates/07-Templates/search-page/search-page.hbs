@@ -1,20 +1,20 @@
-{{ render '@skip' }}
+{{> @skip }}
 
-{{ render '@release-status--launch' }}
+{{> @release-status releaseStatus }}
 
 <div class="au-body">
 
-  {{ render '@header' }}
-  {{> @sub-header }}
+  {{> @header header }}
+  {{> @sub-header subheader }}
 
   <div class="container health-content">
     <div class="row">
 
       <div class="col-sm-4 col-md-3">
-        {{ render '@facet' }}
-        {{ render '@facet' }}
-        {{ render '@facet' }}
-        {{ render '@facet' }}
+        {{> @facet }}
+        {{> @facet }}
+        {{> @facet }}
+        {{> @facet }}
       </div>
 
       <div class="col-sm-8 col-md-9">
@@ -42,50 +42,50 @@
 
         <ul class="health-listing">
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
           <li>
-            {{ render '@search-result' }}
+            {{> @search-result }}
           </li>
         </ul>
 
-        {{ render '@pager' }}
+        {{> @pager }}
       </div>
 
     </div>
   </div>
 
-  {{ render '@something-wrong' }}
+  {{> @something-wrong }}
 
 </div>
 
-{{ render '@footer' }}
+{{> @footer }}
 
-{{> @back-to-top }}
+{{> @back-to-top backToTop }}
