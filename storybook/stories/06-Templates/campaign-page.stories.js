@@ -1,6 +1,6 @@
 import { compileTemplate } from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
-import campaignPageTemplate from "../../../source/templates/07-Templates/campaign-page/campaign-page.hbs?raw";
+import campaignPageTemplate from "../../../source/templates/06-Templates/campaign-page/campaign-page.hbs?raw";
 import { Simple as Header } from "../03-Components/header.stories";
 import { Campaign as SubHeader } from "../03-Components/sub-header.stories";
 import {

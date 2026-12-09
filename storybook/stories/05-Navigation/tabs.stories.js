@@ -1,7 +1,7 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import tabsTemplate from "../../../source/templates/06-Navigation/tabs/tabs.hbs?raw";
-import tabsMobileScrollTemplate from "../../../source/templates/06-Navigation/tabs/tabs--mobile-scroll.hbs?raw";
+import tabsTemplate from "../../../source/templates/05-Navigation/tabs/tabs.hbs?raw";
+import tabsMobileScrollTemplate from "../../../source/templates/05-Navigation/tabs/tabs--mobile-scroll.hbs?raw";
 
 export default {
   title: "Components/Navigation/Tabs",

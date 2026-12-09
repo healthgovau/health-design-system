@@ -1,6 +1,6 @@
 import { compileTemplate } from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
-import landingPageTemplate from "../../../source/templates/07-Templates/landing-page/landing-page.hbs?raw";
+import landingPageTemplate from "../../../source/templates/06-Templates/landing-page/landing-page.hbs?raw";
 import { Default as AccordionGroup } from "../03-Components/accordion-group.stories";
 import {
   CardsCallToAction as BandCardsCallToAction,

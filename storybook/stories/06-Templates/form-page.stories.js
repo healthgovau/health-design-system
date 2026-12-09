@@ -1,7 +1,7 @@
 import { compileTemplate } from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
-import formPageTemplate from "../../../source/templates/07-Templates/form-page/form-page.hbs?raw";
-import formPageStickyButtonTemplate from "../../../source/templates/07-Templates/form-page/form-page--sticky-button.hbs?raw";
+import formPageTemplate from "../../../source/templates/06-Templates/form-page/form-page.hbs?raw";
+import formPageStickyButtonTemplate from "../../../source/templates/06-Templates/form-page/form-page--sticky-button.hbs?raw";
 import { Default as Header } from "../03-Components/header.stories";
 import { Default as SubHeader } from "../03-Components/sub-header.stories";
 import { Default as Video } from "../03-Components/video.stories";

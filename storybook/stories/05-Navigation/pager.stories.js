@@ -1,6 +1,6 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import pagerTemplate from "../../../source/templates/06-Navigation/pager/pager.hbs?raw";
+import pagerTemplate from "../../../source/templates/05-Navigation/pager/pager.hbs?raw";
 
 export default {
   title: "Components/Navigation/Pager",

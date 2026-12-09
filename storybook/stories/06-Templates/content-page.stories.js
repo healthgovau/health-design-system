@@ -1,7 +1,7 @@
 import { compileTemplate } from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
-import contentPageTemplate from "../../../source/templates/07-Templates/content-page/content-page.hbs?raw";
-import contentPageQuickExitTemplate from "../../../source/templates/07-Templates/content-page/content-page--with-quick-exit.hbs?raw";
+import contentPageTemplate from "../../../source/templates/06-Templates/content-page/content-page.hbs?raw";
+import contentPageQuickExitTemplate from "../../../source/templates/06-Templates/content-page/content-page--with-quick-exit.hbs?raw";
 import { Default as AccordionGroup } from "../03-Components/accordion-group.stories";
 import { Default as Callout } from "../03-Components/callout.stories";
 import { Default as Header } from "../03-Components/header.stories";
@@ -10,7 +10,7 @@ import {
   Default as InlineReference,
   Video as InlineReferenceVideo
 } from "../03-Components/inline-reference.stories";
-import { Default as BookNav } from "../06-Navigation/book-nav.stories";
+import { Default as BookNav } from "../05-Navigation/book-nav.stories";
 import { DefinitionList } from "../03-Components/lists.stories";
 import { Default as References } from "../03-Components/references.stories";
 import { Default as SubHeader } from "../03-Components/sub-header.stories";

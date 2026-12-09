@@ -157,7 +157,7 @@ test("partial registrations are local to each compiled template", () => {
 
 test("content page renders its components with explicit page data", async () => {
   const stories = await server.ssrLoadModule(
-    "/storybook/stories/07-Templates/content-page.stories.js",
+    "/storybook/stories/06-Templates/content-page.stories.js",
   );
   const html = stories.default.render(stories.Default.args);
   for (const fragment of [

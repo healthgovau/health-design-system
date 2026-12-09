@@ -1,7 +1,7 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import sideNavTemplate from "../../../source/templates/06-Navigation/side-nav/side-nav.hbs?raw";
-import sideNavAccordionTemplate from "../../../source/templates/06-Navigation/side-nav/side-nav--accordion.hbs?raw";
+import sideNavTemplate from "../../../source/templates/05-Navigation/side-nav/side-nav.hbs?raw";
+import sideNavAccordionTemplate from "../../../source/templates/05-Navigation/side-nav/side-nav--accordion.hbs?raw";
 
 export default {
   title: "Components/Navigation/Side navigation",

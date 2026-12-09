@@ -1,25 +1,29 @@
 import { compileTemplate } from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
-import searchPageTemplate from "../../../source/templates/07-Templates/search-page/search-page.hbs?raw";
-import { Default as Header } from "../03-Components/header.stories";
+import listingPageTemplate from "../../../source/templates/06-Templates/listing-page/listing-page.hbs?raw";
+import { Simple as Header } from "../03-Components/header.stories";
+import { Default as Listing } from "../03-Components/listing.stories";
 import { Default as SubHeader } from "../03-Components/sub-header.stories";
 
 export default {
-  title: "Templates/Search Page",
-  parameters: {
-    layout: "fullscreen",
-  },
+  title: "Templates/Listing Page",
   decorators: [fullPageDecorator],
   render: (args) => {
-    const template = compileTemplate(searchPageTemplate);
+    const template = compileTemplate(listingPageTemplate);
     return template(args);
   },
 };
 
 export const Default = {
   args: {
+    backToTop: {
+      isVisible: true,
+    },
     header: {
       ...Header.args,
+    },
+    listing: {
+      ...Listing.args,
     },
     releaseStatus: {
       status: "Launch",
@@ -28,11 +32,8 @@ export const Default = {
     subheader: {
       ...SubHeader.args,
     },
-    backToTop: {
-      isVisible: true,
-    },
     search: {
-      placeholder: "Search this website",
+      placeholder: "Search this list",
       global: false,
       id: "search-field",
     },
