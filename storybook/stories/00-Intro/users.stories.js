@@ -5,6 +5,9 @@ import usersTemplate from "../../../source/templates/00-Intro/users/users.hbs?ra
 export default {
   title: "Who should use it?",
   decorators: [fullPageDecorator],
+  parameters: {
+    docs: { codePanel: false },
+  },
   render: (args) => {
     const template = compileTemplate(usersTemplate);
     return template(args);

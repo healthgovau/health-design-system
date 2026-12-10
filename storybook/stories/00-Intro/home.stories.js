@@ -6,6 +6,9 @@ export default {
   title: "Home",
   component: "Home",
   decorators: [fullPageDecorator],
+  parameters: {
+    docs: { codePanel: false },
+  },
   render: (args) => {
     const template = compileTemplate(homeTemplate);
     return template(args);

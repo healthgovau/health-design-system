@@ -15,6 +15,7 @@ export default {
 };
 
 export const Default = {
+  name: "Listing Page",
   args: {
     backToTop: {
       isVisible: true,

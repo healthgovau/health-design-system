@@ -1,14 +1,20 @@
-import Handlebars from "handlebars";
-
+import { compileTemplate } from "../../handlebars";
+import { fullPageDecorator } from "../../decorators";
 import versioningTemplate from "../../../source/templates/00-Intro/versioning/versioning.hbs?raw";
-
-const renderVersioning = Handlebars.compile(versioningTemplate);
 
 export default {
     title: "Versioning",
+    decorators: [fullPageDecorator],
+    parameters: {
+        docs: { codePanel: false },
+    },
+    render: (args) => {
+        const template = compileTemplate(versioningTemplate);
+        return template(args);
+    },
 };
 
-export const Versioning = {
+export const Default = {
     name: "Versioning",
-    render: (args) => renderVersioning(args),
+    args: {},
 };

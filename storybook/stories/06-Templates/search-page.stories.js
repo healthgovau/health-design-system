@@ -17,6 +17,7 @@ export default {
 };
 
 export const Default = {
+  name: "Search Page",
   args: {
     header: {
       ...Header.args,

@@ -5,6 +5,9 @@ import principlesTemplate from "../../../source/templates/00-Intro/principles/pr
 export default {
   title: "Principles",
   decorators: [fullPageDecorator],
+  parameters: {
+    docs: { codePanel: false },
+  },
   render: (args) => {
     const template = compileTemplate(principlesTemplate);
     return template(args);

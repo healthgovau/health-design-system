@@ -19,6 +19,7 @@ export default {
 };
 
 export const Default = {
+  name: "Campaign Page",
   args: {
     backToTop: {
       isVisible: true,

@@ -24,6 +24,7 @@ export default {
 };
 
 export const Default = {
+  name: "Landing Page",
   args: {
     accordionGroup: {
       ...AccordionGroup.args,

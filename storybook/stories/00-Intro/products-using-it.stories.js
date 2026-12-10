@@ -5,6 +5,9 @@ import productsUsingItTemplate from "../../../source/templates/00-Intro/products
 export default {
   title: "Products Using It",
   decorators: [fullPageDecorator],
+  parameters: {
+    docs: { codePanel: false },
+  },
   render: (args) => {
     const template = compileTemplate(productsUsingItTemplate);
     return template(args);

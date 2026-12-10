@@ -5,6 +5,9 @@ import gettingStartedTemplate from "../../../source/templates/00-Intro/getting-s
 export default {
   title: "Getting started",
   decorators: [fullPageDecorator],
+  parameters: {
+    docs: { codePanel: false },
+  },
   render: (args) => {
     const template = compileTemplate(gettingStartedTemplate);
     return template(args);

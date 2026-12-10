@@ -5,6 +5,9 @@ import coloursAndVariablesTemplate from "../../../source/templates/00-Intro/colo
 export default {
   title: "Colours and variables",
   decorators: [fullPageDecorator],
+  parameters: {
+    docs: { codePanel: false },
+  },
   render: (args) => {
     const template = compileTemplate(coloursAndVariablesTemplate);
     return template(args);
