@@ -1,6 +1,6 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import referencesTemplate from "../../../style-guide/components/01-components/references/reference/references.hbs?raw";
+import referencesTemplate from "../../../source/templates/03-Components/references/reference/references.hbs?raw";
 
 export default {
   title: "Components/References/References",

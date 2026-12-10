@@ -1,6 +1,6 @@
 import { compileTemplate } from '../../handlebars';
 import { componentDecorator } from '../../decorators';
-import backToTopTemplate from '../../../style-guide/components/01-components/back-to-top/back-to-top.hbs?raw';
+import backToTopTemplate from '../../../source/templates/03-Components/back-to-top/back-to-top.hbs?raw';
 
 export default {
   title: 'Components/Back to Top',

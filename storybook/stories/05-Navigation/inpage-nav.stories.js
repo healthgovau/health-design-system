@@ -1,7 +1,7 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import inpageNavTemplate from "../../../style-guide/components/01-components/navigation/inpage-nav/inpage-nav.hbs?raw";
-import inpageNavDynamicTemplate from "../../../style-guide/components/01-components/navigation/inpage-nav/inpage-nav--dynamic.hbs?raw";
+import inpageNavTemplate from "../../../source/templates/03-Components/navigation/inpage-nav/inpage-nav.hbs?raw";
+import inpageNavDynamicTemplate from "../../../source/templates/03-Components/navigation/inpage-nav/inpage-nav--dynamic.hbs?raw";
 
 export default {
   title: "Components/Navigation/Inpage navigation",

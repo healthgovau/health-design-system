@@ -1,8 +1,8 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import tooltipTemplate from "../../../style-guide/components/01-components/tooltip/tooltip.hbs?raw";
-import tooltipWithArrowTemplate from "../../../style-guide/components/01-components/tooltip/tooltip--with-arrow.hbs?raw";
-import tooltipWithCloseButtonTemplate from "../../../style-guide/components/01-components/tooltip/tooltip--with-close-button.hbs?raw";
+import tooltipTemplate from "../../../source/templates/03-Components/tooltip/tooltip.hbs?raw";
+import tooltipWithArrowTemplate from "../../../source/templates/03-Components/tooltip/tooltip--with-arrow.hbs?raw";
+import tooltipWithCloseButtonTemplate from "../../../source/templates/03-Components/tooltip/tooltip--with-close-button.hbs?raw";
 
 export default {
   title: "Components/Tooltip",

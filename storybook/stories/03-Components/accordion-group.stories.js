@@ -1,6 +1,6 @@
 import { compileTemplate } from "../../handlebars";
 import { componentDecorator } from "../../decorators";
-import accordionGroupTemplate from "../../../style-guide/components/01-components/accordions/accordion-group/accordion-group.hbs?raw";
+import accordionGroupTemplate from "../../../source/templates/03-Components/accordion-group/accordion-group.hbs?raw";
 
 export default {
   title: "Components/Accordion Group",
