@@ -40,6 +40,9 @@ Run `npm run storybook:test` to check variant data, native partial composition,
 and template compatibility.
 
 ## Dependencies
+ESLint uses an Airbnb-compatible flat configuration with Prettier formatting.
+Run `node --test tests/eslint.test.mjs` to check the lint configuration.
+
 * [jQuery v3+](https://jquery.com/)
 
 ### Optional

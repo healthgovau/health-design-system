@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-// eslint-disable-next-line import/no-unresolved -- Vite uses package exports.
+// eslint-disable-next-line import-x/no-unresolved -- Vite uses package exports.
 import { createServer } from "vite";
 
 const server = await createServer({
