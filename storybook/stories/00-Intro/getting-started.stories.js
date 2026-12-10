@@ -1,14 +1,17 @@
-import Handlebars from "handlebars";
-
+import { compileTemplate } from "../../handlebars";
+import { fullPageDecorator } from "../../decorators";
 import gettingStartedTemplate from "../../../source/templates/00-Intro/getting-started/getting-started.hbs?raw";
-
-const renderGettingStarted = Handlebars.compile(gettingStartedTemplate);
 
 export default {
   title: "Getting started",
+  decorators: [fullPageDecorator],
+  render: (args) => {
+    const template = compileTemplate(gettingStartedTemplate);
+    return template(args);
+  },
 };
 
-export const GettingStarted = {
+export const Default = {
   name: "Getting started",
-  render: (args) => renderGettingStarted(args),
+  args: {},
 };

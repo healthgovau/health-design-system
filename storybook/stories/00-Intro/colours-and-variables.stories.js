@@ -1,14 +1,17 @@
-import Handlebars from "handlebars";
-
+import { compileTemplate } from "../../handlebars";
+import { fullPageDecorator } from "../../decorators";
 import coloursAndVariablesTemplate from "../../../source/templates/00-Intro/colours-and-variables/colours-and-variables.hbs?raw";
-
-const renderColoursAndVariables = Handlebars.compile(coloursAndVariablesTemplate);
 
 export default {
   title: "Colours and variables",
+  decorators: [fullPageDecorator],
+  render: (args) => {
+    const template = compileTemplate(coloursAndVariablesTemplate);
+    return template(args);
+  },
 };
 
-export const ColoursAndVariables = {
+export const Default = {
   name: "Colours and variables",
-  render: (args) => renderColoursAndVariables(args),
+  args: {},
 };

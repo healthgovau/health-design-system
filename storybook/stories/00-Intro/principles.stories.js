@@ -1,14 +1,17 @@
-import Handlebars from "handlebars";
-
+import { compileTemplate } from "../../handlebars";
+import { fullPageDecorator } from "../../decorators";
 import principlesTemplate from "../../../source/templates/00-Intro/principles/principles.hbs?raw";
-
-const renderPrinciples = Handlebars.compile(principlesTemplate);
 
 export default {
   title: "Principles",
+  decorators: [fullPageDecorator],
+  render: (args) => {
+    const template = compileTemplate(principlesTemplate);
+    return template(args);
+  },
 };
 
-export const Principles = {
+export const Default = {
   name: "Principles",
-  render: (args) => renderPrinciples(args),
+  args: {},
 };

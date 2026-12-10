@@ -1,13 +1,17 @@
-import Handlebars from "handlebars";
+import { compileTemplate } from "../../handlebars";
+import { fullPageDecorator } from "../../decorators";
 import usersTemplate from "../../../source/templates/00-Intro/users/users.hbs?raw";
-
-const renderUsers = Handlebars.compile(usersTemplate);
 
 export default {
   title: "Who should use it?",
+  decorators: [fullPageDecorator],
+  render: (args) => {
+    const template = compileTemplate(usersTemplate);
+    return template(args);
+  },
 };
 
-export const WhoIsThisFor = {
+export const Default = {
   name: "Who should use it?",
-  render: (args) => renderUsers(args),
+  args: {},
 };
