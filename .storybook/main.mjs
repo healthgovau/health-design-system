@@ -9,8 +9,25 @@ const config = {
     "../storybook/stories/**/*.stories.js",
     "../storybook/stories/**/*.mdx",
   ],
+  storySorts: [
+    {
+      method: "alphabetical",
+      order: [
+        "Home",
+        "Who should use it?",
+        "Getting started",
+        "Principles",
+        "Versioning",
+        "Colours and variables",
+        "Products Using It",
+        "Base",
+        "Components",
+        ["Content Page"],
+      ],
+    },
+  ],
   addons: [
-    "@etchteam/storybook-addon-status",
+    "storybook-addon-tag-badges",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
   ],

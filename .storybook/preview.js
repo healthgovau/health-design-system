@@ -23,23 +23,5 @@ export default {
         excludeDecorators: true,
       },
     },
-    options: {
-      storySort: {
-        method: "alphabetical",
-        order: [
-          "Home",
-          "Who should use it?",
-          "Getting started",
-          "Principles",
-          "Versioning",
-          "Colours and variables",
-          "Products Using It",
-          "Base",
-          "Components",
-          ["Content Page"],
-        ],
-        // locales: "",
-      },
-    },
   },
 };

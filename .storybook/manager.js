@@ -4,6 +4,7 @@
 import { createElement } from "react";
 import { AddonPanel } from "storybook/internal/components";
 import { addons, types, useParameter } from "storybook/manager-api";
+import { defaultConfig } from "storybook-addon-tag-badges/manager-helpers";
 import DOMPurify from "dompurify";
 import { Marked } from "marked";
 
@@ -38,16 +39,16 @@ addons.register("health/notes", () => {
   });
 });
 
-// Create work in progress status for Storybook.
 addons.setConfig({
-  status: {
-    statuses: {
-      wip: {
-        background: "#f0ad4e",
-        color: "#000000",
-        description: "Work in progress",
+  tagBadges: [
+    {
+      tags: "wip",
+      badge: {
+        text: "WIP",
+        style: { backgroundColor: "#f0ad4e", color: "#000000" },
+        tooltip: "Work in progress",
       },
     },
-    sidebarTags: "single",
-  },
+    ...defaultConfig,
+  ],
 });

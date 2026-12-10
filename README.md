@@ -18,6 +18,8 @@ not included. Start it with `npm run storybook` or build it with
 Storybook refreshes the HDS lazy loader after rendering stories and docs.
 After changing the lazy loader, rebuild with `npm run gulp` and copy
 `build/js/hds.js` into `public/build/js/`, which Storybook serves.
+Add `tags: ["wip"]` to a story or component's default export to display a
+work-in-progress badge in Storybook.
 
 Stories explicitly import their Handlebars templates and configuration data,
 and select variant arguments. Shared component templates are registered directly
