@@ -1,32 +1,31 @@
-import { dest, src, series, parallel, watch } from 'gulp';
-import { deleteSync } from 'del';
-import * as dartSass from 'sass';
-import babel from 'gulp-babel';
-import gulpSass from 'gulp-sass';
-import rename from 'gulp-rename';
-import concat from 'gulp-concat';
-import terser from 'gulp-terser';
-import cleanCss from 'gulp-clean-css';
-import header from 'gulp-header';
-import autoprefixer from 'gulp-autoprefixer';
+import { dest, src, series, parallel, watch } from "gulp";
+import { deleteSync } from "del";
+import * as dartSass from "sass";
+import babel from "gulp-babel";
+import gulpSass from "gulp-sass";
+import rename from "gulp-rename";
+import concat from "gulp-concat";
+import terser from "gulp-terser";
+import cleanCss from "gulp-clean-css";
+import header from "gulp-header";
+import autoprefixer from "gulp-autoprefixer";
 
-import pkg from './package.json' with { type: "json" };
+import pkg from "./package.json" with { type: "json" };
 
 const sass = gulpSass(dartSass);
 
 const options = {
   paths: {
-    sass: 'source/sass/',
-    js: 'source/js/',
-    dist: 'build/',
-    styleGuide: 'style-guide/',
-    theme: 'style-guide/theme/'
+    sass: "source/sass/",
+    js: "source/js/",
+    dist: "build/",
+    styleGuide: "style-guide/",
+    theme: "style-guide/theme/",
   },
-  name: 'hds'
+  name: "hds",
 };
 
-const banner = '/*! <%= pkg.name %> v<%= pkg.version %> */\n';
-
+const banner = "/*! <%= pkg.name %> v<%= pkg.version %> */\n";
 
 // ===================================
 // CSS
@@ -34,38 +33,40 @@ const banner = '/*! <%= pkg.name %> v<%= pkg.version %> */\n';
 
 function cssClean(cb) {
   const deletedFiles = deleteSync([
-    options.paths.dist + '*.css',
-    options.paths.dist + 'maps'
+    `${options.paths.dist}*.css`,
+    `${options.paths.dist}maps`,
   ]);
 
   cb();
 }
 
 function cssDev() {
-  return src(options.paths.sass + '*.scss', { sourcemaps: true })
-    .pipe(sass().on('error', sass.logError))
+  return src(`${options.paths.sass}*.scss`, { sourcemaps: true })
+    .pipe(sass().on("error", sass.logError))
     .pipe(autoprefixer())
-    .pipe(rename(function (path) {
-      path.basename = options.name + '-' + path.basename;
-      path.extname = ".css";
-    }))
+    .pipe(
+      rename(function (path) {
+        path.basename = `${options.name}-${path.basename}`;
+        path.extname = ".css";
+      }),
+    )
     .pipe(header(banner, { pkg: pkg }))
-    .pipe(dest(options.paths.dist + 'css', { sourcemaps: '.' }));
+    .pipe(dest(`${options.paths.dist}css`, { sourcemaps: "." }));
 }
 
 function cssProd() {
-  return src(options.paths.sass + '*.scss')
-    .pipe(sass({
-      outputStyle: 'compressed'
-    }).on('error', sass.logError))
+  return src(`${options.paths.sass}*.scss`)
+    .pipe(sass({ outputStyle: "compressed" }).on("error", sass.logError))
     .pipe(autoprefixer())
     .pipe(cleanCss())
-    .pipe(rename(function (path) {
-      path.basename = options.name + '-' + path.basename;
-      path.extname = ".min.css";
-    }))
+    .pipe(
+      rename(function (path) {
+        path.basename = `${options.name}-${path.basename}`;
+        path.extname = ".min.css";
+      }),
+    )
     .pipe(header(banner, { pkg: pkg }))
-    .pipe(dest(options.paths.dist + 'css'));
+    .pipe(dest(`${options.paths.dist}css`));
 }
 
 // ===================================
@@ -73,19 +74,17 @@ function cssProd() {
 // ===================================
 
 function libraries() {
-  return src(options.paths.js + 'libraries/*')
-    .pipe(dest(options.paths.dist + 'js/libraries'));
+  return src(`${options.paths.js}libraries/*`).pipe(
+    dest(`${options.paths.dist}js/libraries`),
+  );
 }
-
 
 // ===================================
 // Javascript
 // ===================================
 
 function jsClean(cb) {
-  const deletedFiles = deleteSync([
-    options.paths.dist + 'js/*.js'
-  ]);
+  const deletedFiles = deleteSync([`${options.paths.dist}js/*.js`]);
 
   cb();
 }
@@ -94,56 +93,45 @@ function jsClean(cb) {
  * Process JavaScript files into a single aggregate file.
  */
 function jsAggregate() {
-  return src(options.paths.js + 'src/*.js')
-    .pipe(concat(options.name + '.js'))
+  return src(`${options.paths.js}src/*.js`)
+    .pipe(concat(`${options.name}.js`))
     .pipe(header(banner, { pkg: pkg }))
-    .pipe(
-      babel({
-        presets: ['@babel/env']
-      })
-    )
-    .pipe(dest(options.paths.dist + 'js'))
-    .pipe(terser({
-      format: {
-        comments: 'some'
-      }
-    }))
-    .pipe(rename({ suffix: '.min' }))
-    .pipe(dest(options.paths.dist + 'js'));
+    .pipe(babel({ presets: ["@babel/env"] }))
+    .pipe(dest(`${options.paths.dist}js`))
+    .pipe(terser({ format: { comments: "some" } }))
+    .pipe(rename({ suffix: ".min" }))
+    .pipe(dest(`${options.paths.dist}js`));
 }
 
 /**
  * Process individual JavaScript files.
  */
 function js() {
-  return src(options.paths.js + 'src/*.js')
+  return src(`${options.paths.js}src/*.js`)
     .pipe(header(banner, { pkg: pkg }))
     .pipe(
       babel({
-        presets: ['@babel/env']
-      })
+        presets: ["@babel/env"],
+      }),
     )
-    .pipe(dest(options.paths.dist + 'js/modules'))
-    .pipe(terser({
-      format: {
-        comments: 'some'
-      }
-    }))
-    .pipe(rename({ suffix: '.min' }))
-    .pipe(dest(options.paths.dist + 'js/modules'));
+    .pipe(dest(`${options.paths.dist}js/modules`))
+    .pipe(terser({ format: { comments: "some" } }))
+    .pipe(rename({ suffix: ".min" }))
+    .pipe(dest(`${options.paths.dist}js/modules`));
 }
 
 function styleGuide() {
-  return src(options.paths.dist + '**')
-    .pipe(dest(options.paths.styleGuide + 'public/build'));
+  return src(`${options.paths.dist}**`).pipe(
+    dest(`${options.paths.styleGuide}public/build`),
+  );
 }
 
 function cssStyleGuide() {
-  return src(options.paths.styleGuide + '/theme/*.scss')
-    .pipe(sass().on('error', sass.logError))
+  return src(`${options.paths.styleGuide}/theme/*.scss`)
+    .pipe(sass().on("error", sass.logError))
     .pipe(autoprefixer())
     .pipe(rename("theme.css"))
-    .pipe(dest(options.paths.styleGuide + 'public/themes/health'));
+    .pipe(dest(`${options.paths.styleGuide}public/themes/health`));
 }
 
 // ===================================
@@ -151,8 +139,11 @@ function cssStyleGuide() {
 // ===================================
 
 function watching() {
-  watch([options.paths.js + 'src/*.js'], series(jsClean, js, styleGuide));
-  watch([options.paths.sass + '**/*.scss'], series(cssClean, parallel(cssDev, cssProd), styleGuide));
+  watch([`${options.paths.js}src/*.js`], series(jsClean, js, styleGuide));
+  watch(
+    [`${options.paths.sass}**/*.scss`],
+    series(cssClean, parallel(cssDev, cssProd), styleGuide),
+  );
 }
 
 // ===================================
@@ -163,12 +154,10 @@ export default series(
   parallel(
     series(jsClean, jsAggregate, js),
     series(cssClean, parallel(cssDev, cssProd)),
-    libraries
+    libraries,
   ),
   styleGuide,
-  cssStyleGuide
+  cssStyleGuide,
 );
 
-export {
-  watching as watch
-};
+export { watching as watch };
