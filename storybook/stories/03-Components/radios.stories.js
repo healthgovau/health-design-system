@@ -1,8 +1,10 @@
 import { compileTemplate } from "../../handlebars";
+import { componentDecorator } from "../../decorators";
 import radiosTemplateSource from "../../../source/templates/03-Components/form-controls/radios/radios.hbs?raw";
 
 export default {
   title: "Components/Form Controls/Radios",
+  decorators: [componentDecorator],
   argTypes: {
     error: { control: "boolean" },
     radios: { control: "object" },

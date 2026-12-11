@@ -1,8 +1,10 @@
 import { compileTemplate } from "../../handlebars";
+import { componentDecorator } from "../../decorators";
 import templateSource from "../../../source/templates/03-Components/form-controls/select/select.hbs?raw";
 
 export default {
   title: "Components/Form Controls/Select",
+  decorators: [componentDecorator],
   argTypes: {
     error: { control: "boolean" },
     select: { control: "object" },
