@@ -7,6 +7,32 @@ import { addons, types, useParameter } from "storybook/manager-api";
 import { defaultConfig } from "storybook-addon-tag-badges/manager-helpers";
 import DOMPurify from "dompurify";
 import { Marked } from "marked";
+import { version } from "../package.json";
+import healthDesignSystemTheme from "./HealthDesignSystemTheme";
+
+/**
+ * Show the current version of the Health Design System in the UI sidebar.
+ */
+function showVersion() {
+  document.querySelectorAll(".sidebar-header").forEach((header) => {
+    const logo = header.querySelector('img[alt="Health Design System"]');
+    const link = logo?.closest("a");
+    const brandArea = link?.parentElement;
+
+    if (!brandArea || brandArea.querySelector(".hds-version")) return;
+
+    brandArea.classList.add("hds-brand-area");
+
+    const label = document.createElement("span");
+    label.className = "hds-version";
+    label.textContent = `Version ${version}`;
+    link.after(label);
+  });
+}
+
+const observer = new MutationObserver(showVersion);
+observer.observe(document.documentElement, { childList: true, subtree: true });
+showVersion();
 
 // Markdown-only parser: raw HTML in notes is escaped and shown as literal text.
 const markdown = new Marked({
@@ -20,6 +46,9 @@ const markdown = new Marked({
   },
 });
 
+/**
+ * Render the Notes panel in the Storybook UI.
+ */
 function NotesPanel({ active }) {
   const notes = useParameter("notes", "No notes for this story.");
 
@@ -39,6 +68,9 @@ addons.register("health/notes", () => {
   });
 });
 
+/**
+ * Define the WIP tag for Storybook stories.
+ */
 addons.setConfig({
   tagBadges: [
     {
@@ -51,4 +83,5 @@ addons.setConfig({
     },
     ...defaultConfig,
   ],
+  theme: healthDesignSystemTheme,
 });
