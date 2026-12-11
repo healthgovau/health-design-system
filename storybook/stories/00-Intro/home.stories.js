@@ -4,7 +4,6 @@ import homeTemplate from "../../../source/templates/00-Intro/home/home.hbs?raw";
 
 export default {
   title: "Home",
-  component: "Home",
   decorators: [fullPageDecorator],
   parameters: {
     docs: { codePanel: false },
@@ -13,6 +12,7 @@ export default {
     const template = compileTemplate(homeTemplate);
     return template(args);
   },
+  tags: ["hide-addon-panel"],
 };
 
 export const Default = {

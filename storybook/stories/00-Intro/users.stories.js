@@ -12,6 +12,7 @@ export default {
     const template = compileTemplate(usersTemplate);
     return template(args);
   },
+  tags: ["hide-addon-panel"],
 };
 
 export const Default = {
