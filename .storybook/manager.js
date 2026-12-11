@@ -91,6 +91,12 @@ addons.register("health/notes", () => {
  * Define the WIP tag for Storybook stories.
  */
 addons.setConfig({
+  layout: {
+    navSize: 380,
+    recentVisibleSizes: {
+      navSize: 380,
+    },
+  },
   layoutCustomisations: {
     showPanel({ storyId, index }, defaultValue) {
       return index?.[storyId]?.tags?.includes("hide-addon-panel")
