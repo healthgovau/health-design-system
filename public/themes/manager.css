@@ -1,0 +1,18 @@
+.hds-information {
+  margin-top: 1rem;
+}
+
+.hds-logo {
+  width: 5rem;
+  margin-right: 1rem;
+}
+
+div.sidebar-header {
+  padding-left: 0;
+
+  .hds-heading {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 0;
+  }
+}

@@ -13,28 +13,47 @@ import healthDesignSystemTheme from "./HealthDesignSystemTheme";
 /**
  * Show the current version of the Health Design System in the UI sidebar.
  */
-function showVersion() {
+function processSidebarHeader() {
   document.querySelectorAll(".sidebar-header").forEach((header) => {
-    const logo = header.querySelector('img[alt="Health Design System"]');
-    const link = logo?.closest("a");
-    const brandArea = link?.parentElement;
+    if (!header) return;
 
-    if (!brandArea || brandArea.querySelector(".hds-version")) return;
+    const sidebarHeaderWrapper = header.parentElement;
 
-    brandArea.classList.add("hds-brand-area");
+    if (sidebarHeaderWrapper.parentElement.classList.contains("hds-sidebar-header--processed")) return;
 
-    const label = document.createElement("span");
-    label.className = "hds-version";
-    label.textContent = `Version ${version}`;
-    link.after(label);
+    // Create the logo element.
+    const logo = document.createElement("img");
+    logo.src = "/images/dhda-crest-stacked-16-9.png";
+    logo.alt = "Health Design System Logo";
+    logo.classList.add("hds-logo");
+
+    const heading = header.querySelector(":scope > div");
+    if (heading) {
+      heading.classList.add("hds-heading");
+      const link = heading.querySelector(":scope > a");
+      link.insertAdjacentElement("afterbegin", logo);
+    }
+
+    const information = document.createElement("div");
+    information.className = "hds-information";
+
+    const versionInfo = document.createElement("div");
+    versionInfo.classList.add("hds-version");
+    versionInfo.textContent = `Version: ${version}`;
+    information.appendChild(versionInfo);
+
+    header.insertAdjacentElement("afterend", information);
+    sidebarHeaderWrapper.parentElement.classList.add("hds-sidebar-header--processed");
   });
 }
 
-const observer = new MutationObserver(showVersion);
-observer.observe(document.documentElement, { childList: true, subtree: true });
-showVersion();
+const versionObserver = new MutationObserver(processSidebarHeader);
+versionObserver.observe(document.documentElement, { childList: true, subtree: true });
+processSidebarHeader();
 
-// Markdown-only parser: raw HTML in notes is escaped and shown as literal text.
+/**
+ * Markdown-only parser: raw HTML in notes is escaped and shown as literal text.
+ */
 const markdown = new Marked({
   renderer: {
     html({ text }) {
@@ -72,6 +91,13 @@ addons.register("health/notes", () => {
  * Define the WIP tag for Storybook stories.
  */
 addons.setConfig({
+  layoutCustomisations: {
+    showPanel({ storyId, index }, defaultValue) {
+      return index?.[storyId]?.tags?.includes("hide-addon-panel")
+        ? false
+        : defaultValue;
+    },
+  },
   tagBadges: [
     {
       tags: "wip",
