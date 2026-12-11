@@ -48,10 +48,17 @@
     
     <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/a11y-1/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/tag-badges-1/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/docs-2/manager-bundle.js" rel="modulepreload" />
-       
+    <link href="./sb-addons/a11y-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/docs-3/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-4/manager-bundle.js" rel="modulepreload" />
+      <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link media="all" rel="stylesheet" href="/themes/manager.css" />
+<title>Health Design System</title> 
 
     <style>
       #storybook-root[hidden] {
@@ -70,16 +77,15 @@
         
           window['FEATURES'] = {
   "actions": true,
-  "argTypeTargetsV7": true,
   "babelRemoveBugfixes": true,
   "backgrounds": true,
-  "changeDetection": true,
   "componentsManifest": false,
+  "experimentalChunkedPreviewRuntime": false,
+  "experimentalLiveServerSnippets": true,
   "controls": true,
-  "disallowImplicitActionsInRenderV8": true,
+  "docgenServer": false,
   "highlight": true,
   "interactions": true,
-  "legacyDecoratorFileOrder": false,
   "measure": true,
   "outline": true,
   "menuOnboardingChecklist": true,
@@ -113,8 +119,6 @@
         
       
         
-      
-        
           window['TAGS_OPTIONS'] = {};
         
       
@@ -141,9 +145,13 @@
       
         import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
       
-        import './sb-addons/a11y-1/manager-bundle.js';
+        import './sb-addons/tag-badges-1/manager-bundle.js';
       
-        import './sb-addons/docs-2/manager-bundle.js';
+        import './sb-addons/a11y-2/manager-bundle.js';
+      
+        import './sb-addons/docs-3/manager-bundle.js';
+      
+        import './sb-addons/storybook-4/manager-bundle.js';
       
 
       import './sb-manager/runtime.js';

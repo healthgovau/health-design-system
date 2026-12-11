@@ -13,7 +13,7 @@
       window.LOGLEVEL = 'info';
       window.FRAMEWORK_OPTIONS = {};
       window.CHANNEL_OPTIONS = {};
-      window.FEATURES = {"actions":true,"argTypeTargetsV7":true,"babelRemoveBugfixes":true,"backgrounds":true,"changeDetection":true,"componentsManifest":false,"controls":true,"disallowImplicitActionsInRenderV8":true,"highlight":true,"interactions":true,"legacyDecoratorFileOrder":false,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":true,"viewport":true};
+      window.FEATURES = {"actions":true,"babelRemoveBugfixes":true,"backgrounds":true,"componentsManifest":false,"experimentalChunkedPreviewRuntime":false,"experimentalLiveServerSnippets":true,"controls":true,"docgenServer":false,"highlight":true,"interactions":true,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":true,"viewport":true};
       window.STORIES = [{"titlePrefix":"","directory":"./storybook/stories","files":"**/*.stories.js","importPathMatcher":"^\\.[\\\\/](?:storybook\\/stories(?:\\/(?!\\.)(?:(?:(?!(?:^|\\/)\\.).)*?)\\/|\\/|$)(?!\\.)(?=.)[^/]*?\\.stories\\.js)$"},{"titlePrefix":"","directory":"./storybook/stories","files":"**/*.mdx","importPathMatcher":"^\\.[\\\\/](?:storybook\\/stories(?:\\/(?!\\.)(?:(?:(?!(?:^|\\/)\\.).)*?)\\/|\\/|$)(?!\\.)(?=.)[^/]*?\\.mdx)$"}];
       window.DOCS_OPTIONS = {"defaultName":"Docs"};
       window.TAGS_OPTIONS = {};
@@ -519,17 +519,27 @@
     console.warn('unable to connect to top frame for connecting dev tools');
   }
 </script>
-<link rel="stylesheet" href="/build/css/hds-all.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link media="all" rel="stylesheet" href="/build/css/hds-all.css" />
+<link media="all" rel="stylesheet" href="/build/js/libraries/jquery.fancybox.min.css" />
+<link media="all" rel="stylesheet" href="/themes/health/theme.css" />
+<link media="all" rel="stylesheet" href="/themes/stories.css" />
 <script src="/build/js/libraries/jquery.min.js"></script>
+<script src="/build/js/libraries/jquery-ui.min.js"></script>
+<script src="/build/js/libraries/jquery.fancybox.min.js"></script>
 <script src="/build/js/libraries/once.min.js"></script>
 <script src="/build/js/libraries/lazyload.min.js"></script>
+<script src="/build/js/libraries/anchorific.min.js"></script>
+<script src="/build/js/libraries/floating-ui.core.umd.min.js"></script>
+<script src="/build/js/libraries/floating-ui.dom.umd.min.js"></script>
+<script src="/data.js"></script>
 <script src="/build/js/hds.js"></script>
-    <script type="module" crossorigin src="./assets/iframe-CwOB_Ulh.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-sJBDdmOt.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-Dt5pTa-y.js">
-    <link rel="modulepreload" crossorigin href="./assets/chunk-7PIQR4A3-DUuI6D6u.js">
-    <link rel="modulepreload" crossorigin href="./assets/chunk-IMSF75WX-CjLAjAi6.js">
-    <link rel="modulepreload" crossorigin href="./assets/iframe-CuBTyh9x.js">
+<title>Preview Layout</title>
+    <script type="module" crossorigin src="./assets/iframe-CP17QMcA.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dxh6kD9_.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DT1md7C8.js">
+    <link rel="modulepreload" crossorigin href="./assets/iframe-CRbpha6h.js">
   </head>
 
   <body>

@@ -1,0 +1,3 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{n,r}from"./decorators-BhIu7tQC.js";import{L as i,R as a,n as o,t as s}from"./handlebars-BDQEpJ33.js";var c=t({Default:()=>u,__namedExportsOrder:()=>d,default:()=>l}),l,u,d;function f(){return(f=e((()=>{o(),r(),i(),l={title:`Components/Quick exit`,parameters:{layout:`fullscreen`},decorators:[n],render:e=>s(a)(e)},u={args:{}},d=[`Default`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {},
+}`,...u.parameters?.docs?.source}}}})))()}export{c as n,f as t};
