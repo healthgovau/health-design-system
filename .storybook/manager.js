@@ -71,12 +71,16 @@ const markdown = new Marked({
 function NotesPanel({ active }) {
   const notes = useParameter("notes", "No notes for this story.");
 
-  return createElement(AddonPanel, { active }, createElement("div", {
-    style: { padding: "1rem" },
-    dangerouslySetInnerHTML: {
-      __html: DOMPurify.sanitize(markdown.parse(notes)),
-    },
-  }));
+  return createElement(
+    AddonPanel,
+    { active },
+    createElement("div", {
+      style: { padding: "1rem" },
+      dangerouslySetInnerHTML: {
+        __html: DOMPurify.sanitize(markdown.parse(notes)),
+      },
+    }),
+  );
 }
 
 addons.register("health/notes", () => {

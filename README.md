@@ -114,19 +114,36 @@ A command line tool is available if you installed the HDS as a npm package.
 
 ## Project structure
 
-The following is a description of important directories used in the project.
+The following is a description of important directories/files used in the project.
 
 | Directory | Description |
 | --- | --- |
-| `build/` | Compiled CSS and JavaScript files. |
+| `.storybook/` | Storybook configuration. |
+| `.storybook/HealthDesignSystemTheme.js` | Health Design System Storybook theme configuration. |
+| `.storybook/main.mjs` | Storybook project configuration, including story locations, addons, framework, and static asset directories. |
+| `.storybook/manager-head.html` | Contains the content of the <head> element for the style guide UI page. |
+| `.storybook/manager.js` | Style guide UI configuration. |
+| `.storybook/preview-head.html` | Contains the content of the `<head>` element for the page in the `<iframe>` used to render stories. |
+| `.storybook/preview.js` | Shared preview configuration for stories and docs, including documentation settings and lazy-image refresh behavior. |
+| `build/` | Compiled CSS and JavaScript files for distribution with the Health Design System. |
 | `docs/` | Compiled HTML version of the HDS component library (aka. the Style Guide). Guide can be access by opening `docs/index.html` in a browser.  |
 | `node_modules/` | Project dependencies added by NPM. |
 | `source/js/` | JavaScript source files. Include JavaScript libraries as well as custom code. |
 | `source/sass/` | SASS source files |
 | `source/sass/components/@gov.au/` | Overrides to styles provided by the DTA Design System should be placed in this directory. Overrides should be placed in a SASS partial file with the same name as the file in which the style is defined within the DTA Design System. |
 | `source/sass/components/@health/` | Styling for custom HDS components. These are components which are not a part of the DTA Design System. |
-| `style-guide/` | Source template and configuration files for components included in the HDS component library (aka. the Style Guide). The Style Guide is created using [Fractal](https://fractal.build/).  |
+| `source/templates/` | Templates providing the markup for components. The markup for the introductory pages of this style guide can also be found here. |
+| `storybook/` | Storybook specific configuration settings for individual components and pages. Utility scripts to assist with story generation are also found here.|
+| `storybook/stories/` | Component and page level [stories](https://storybook.js.org/docs/get-started/whats-a-story) can be found here. |
 | `playwright/` | Playwright visual regression tests. |
+| `public/` | Static files which can be access by the Storybook style guide generator. |
+| `public/build/` | Compiled HDS CSS, JavaScript, and libraries served to Storybook stories. |
+| `public/images/` | Static images used in the style guide (e.g. thumbnail images for cards, Departmental logo, etc.). |
+| `public/themes/` | Stylesheets for the Storybook manager and story previews. |
+| `public/themes/manager.css` | CSS styles for the Storybook UI. These styles are not applied to the stories which are rendered within an iframe. |
+| `public/themes/stories.css` | CSS styles for the Storybook stories. These styles are scoped within the iframe used to render individual stories. |
+| `public/themes/health/theme.css` | Health Design System styles applied to the Storybook preview iframe. |
+| `public/data.js` | Contains dummy data used to support the display of some components. |
 
 ## Health Design System development
 
