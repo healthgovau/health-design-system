@@ -87,6 +87,15 @@ export default [
     },
   },
   {
+    files: ["gulpfile.mjs"],
+    rules: {
+      "import-x/no-extraneous-dependencies": [
+        "error",
+        { devDependencies: true },
+      ],
+    },
+  },
+  {
     files: ["**/*.{js,mjs,cjs}"],
     languageOptions: {
       globals: {
