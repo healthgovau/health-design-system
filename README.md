@@ -5,39 +5,7 @@ The Health Design System (HDS) is a design system for Australian Government Depa
 ## Style Guide
 View the [Style Guide](https://healthgovau.github.io/health-design-system/) for documentation on how to use the Health Design System components.
 
-The style guide is built using [Fractal](https://github.com/frctl/fractal).
-
-### Storybook proof of concept
-
-The Storybook proof of concept covers all components, configured variants, and
-alternate component templates, including form controls, navigation, page regions,
-bands, metadata, references, typography, and utilities. Full-page templates are
-not included. Start it with `npm run storybook` or build it with
-`npm run storybook:build`.
-
-Storybook refreshes the HDS lazy loader after rendering stories and docs.
-After changing the lazy loader, rebuild with `npm run gulp` and copy
-`build/js/hds.js` into `public/build/js/`, which Storybook serves.
-Add `tags: ["wip"]` to a story or component's default export to display a
-work-in-progress badge in Storybook.
-
-Stories explicitly import their Handlebars templates and configuration data,
-and select variant arguments. Shared component templates are registered directly
-as native Handlebars partials; templates pass their data explicitly, for example
-`{{> @card card}}` or `{{> @image image=featuredImage}}`. Composite component
-configurations provide the complete nested example data. Partials do not import
-stories, look up story arguments, or automatically merge component defaults.
-
-The shared `withPagePreview` decorator reuses the existing preview layout in
-isolated frames. This preserves page-load JavaScript, nested Handlebars components,
-and optional libraries (for example autocomplete, lazy-loaded images, and
-tooltips), and keeps Quick exit navigation inside its preview. Controls update
-the preview context. The preview frames are 600px high and scroll for taller
-examples; use Storybook's viewport controls to check responsive layouts.
-
-This is exploratory; Fractal remains the tool used to build the full style guide.
-Run `npm run storybook:test` to check variant data, native partial composition,
-and template compatibility.
+The style guide is generated using [Storybook](https://storybook.js.org/).
 
 ## Dependencies
 ESLint uses an Airbnb-compatible flat configuration with Prettier formatting.
@@ -58,9 +26,7 @@ You can find information on what functionality is provided by each library in th
 
 ## Installation
 
-### Usage
-
-#### Option 1: install as NPM package
+### Option 1: install as NPM package
 
 The HDS can be added to a project as an npm package.
 
@@ -82,12 +48,12 @@ Compiled version of CSS and JavaScript assets can be found in `@health.gov.au/he
 
 
 
-#### Option 2: Out of the box
+### Option 2: Out of the box
 
 Simply download and include the css and js files from the [build](build) folder.
 Include any [library scripts](build/js/libraries).
 
-#### Option 3: Build yourself
+### Option 3: Build yourself
 
 Clone, git submodule or download the repository.
 
@@ -121,31 +87,38 @@ The following is a description of important directories/files used in the projec
 | `.storybook/` | Storybook configuration. |
 | `.storybook/HealthDesignSystemTheme.js` | Health Design System Storybook theme configuration. |
 | `.storybook/main.mjs` | Storybook project configuration, including story locations, addons, framework, and static asset directories. |
-| `.storybook/manager-head.html` | Contains the content of the <head> element for the style guide UI page. |
+| `.storybook/manager-head.html` | `<head>` element content for the style guide UI page. |
 | `.storybook/manager.js` | Style guide UI configuration. |
-| `.storybook/preview-head.html` | Contains the content of the `<head>` element for the page in the `<iframe>` used to render stories. |
+| `.storybook/preview-head.html` | `<head>` element content used within in the `<iframe>` element used to render stories. |
 | `.storybook/preview.js` | Shared preview configuration for stories and docs, including documentation settings and lazy-image refresh behavior. |
 | `build/` | Compiled CSS and JavaScript files for distribution with the Health Design System. |
-| `docs/` | Compiled HTML version of the HDS component library (aka. the Style Guide). Guide can be access by opening `docs/index.html` in a browser.  |
+| `docs/` | Compiled HTML version of the HDS component library (aka. the Style Guide). Guide can be access by opening `docs/index.html` in a browser. This is the directory used to server the style guide site in Github pages (designsystem.health.gov.au). |
 | `node_modules/` | Project dependencies added by NPM. |
-| `source/js/` | JavaScript source files. Include JavaScript libraries as well as custom code. |
-| `source/sass/` | SASS source files |
+| `source/js/` | JavaScript source files. Includes JavaScript libraries as well as custom code. |
+| `source/sass/` | SASS source files used to generate component specific CSS. |
 | `source/sass/components/@gov.au/` | Overrides to styles provided by the DTA Design System should be placed in this directory. Overrides should be placed in a SASS partial file with the same name as the file in which the style is defined within the DTA Design System. |
 | `source/sass/components/@health/` | Styling for custom HDS components. These are components which are not a part of the DTA Design System. |
-| `source/templates/` | Templates providing the markup for components. The markup for the introductory pages of this style guide can also be found here. |
-| `storybook/` | Storybook specific configuration settings for individual components and pages. Utility scripts to assist with story generation are also found here.|
-| `storybook/stories/` | Component and page level [stories](https://storybook.js.org/docs/get-started/whats-a-story) can be found here. |
+| `source/templates/` | Templates providing component markup. The markup for the introductory pages of this style guide can also be found here. |
+| `storybook/` | Storybook specific configuration settings for individual components and pages. Utilities to assist with story generation are also found here.|
+| `storybook/stories/` | Component and page level [stories](https://storybook.js.org/docs/get-started/whats-a-story). |
+| `storybook/stories/handlebars.js` | Provides compileTemplate() method, which enables the rendering of Handlebar templates containing nested template partials. |
 | `playwright/` | Playwright visual regression tests. |
 | `public/` | Static files which can be access by the Storybook style guide generator. |
 | `public/build/` | Compiled HDS CSS, JavaScript, and libraries served to Storybook stories. |
 | `public/images/` | Static images used in the style guide (e.g. thumbnail images for cards, Departmental logo, etc.). |
 | `public/themes/` | Stylesheets for the Storybook manager and story previews. |
 | `public/themes/manager.css` | CSS styles for the Storybook UI. These styles are not applied to the stories which are rendered within an iframe. |
-| `public/themes/stories.css` | CSS styles for the Storybook stories. These styles are scoped within the iframe used to render individual stories. |
+| `public/themes/stories.css` | CSS styles for the Storybook stories. These styles are scoped within the iframe used to render individual stories/components. |
 | `public/themes/health/theme.css` | Health Design System styles applied to the Storybook preview iframe. |
 | `public/data.js` | Contains dummy data used to support the display of some components. |
 
 ## Health Design System development
+
+Ensure you are running the correct version of Node.js.
+
+```
+nvm use
+```
 
 Activate Git pre-commit hook.
 
@@ -159,16 +132,16 @@ Install dependencies:
 npm install
 ```
 
-Start Fractal development server. This will generate a local link to view the Style Guide. The style guide will be automatically updated when changes are made to the component source files. Note that to see any SASS related styling changes you will need to compile any SASS changes using either `npm run gulp` or `npm run gulp:watch`.
+Start the Storybook development environment. This will generate a local link to view the Style Guide. The style guide will be automatically updated when changes are made to the component source files. Note that to see any SASS related styling changes you will need to compile any SASS changes using either `npm run gulp` or `npm run gulp:watch`.
 
 ```
-npm run fractal:start
+npm run storybook:run
 ```
 
-To build a static HTML version of the Style Guide use the following command. After building the Style Guide can be accessed by opening `docs/index.html` file in a browser.
+To build a static HTML version of the Style Guide use the following command.
 
 ```
-npm run fractal:build
+npm run storybook:build
 ```
 
 The HDS uses [Gulp](https://gulpjs.com) to create compiled versions of the HDS CSS and JavaScript assets. The compiled files will be created in the `build/` directory:
@@ -176,6 +149,31 @@ The HDS uses [Gulp](https://gulpjs.com) to create compiled versions of the HDS C
 ```
 npm run gulp
 ```
+
+## Creating a component
+
+A component consists of two parts. The first is the markup, styling and behaviour of the component itself. These are defined using HTML, CSS/SASS, and JavaScript specific to the component itself and contain no style guide integration. The second part is the integration of the component with the style guide generator (i.e. Storybook integration). These two parts of the component are separated in the codebase.
+
+The following is an example of the files which may typically be used to define a component and integrate that component with Storybook.
+
+### Component specific files
+
+| File | Description |
+| --- | --- |
+| `/source/templates/03-Components/my-component/my-component.hbs` | Template file containing the markup for the My Component component. Templates are build using the [Handlebars](https://handlebarsjs.com/) template framework. |
+| `/source/templates/03-Components/my-component/my-component--progress.hbs` | Template file containing the markup for the Progress variant of the My Component component. You do not need to provide a separate variant template if it uses the same markup as the default component. |
+| `/source/js/src/health.my-component.js` | Custom JavaScript used by the My Component component. This file is optional. |
+| `/source/sass/components/@health/_health-my-component.scss` | SASS file used to generate the styles used by the My Component component. A reference to this file should be placed in the `./_components.scss` file so that it will be compiled correctly. |
+
+### Storybook integration files
+
+| File | Description |
+| --- | --- |
+| `/storybook/stores/03-Components/my-component.stories.js` | Used to register the My Component component and its variants with Storybook. Contains additional information including placeholder values for the component template. |
+| `/storybook/stores/03-Components/my-component.mdx` | My Component component documentation. The file is optional. |
+| `/storybook/stores/03-Components/my-component--default.md` | Provides content for the notes panel for the Default variant of the My Component component. This file is optional. |
+| `/storybook/stores/03-Components/my-component--progress.md` | Provides content for the notes panel for the Progress variant of the My Component component. This file is optional. |
+
 
 ## Publish npm package
 
