@@ -33,7 +33,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-yml": "^3.10.1",
     "eslint-stylistic-airbnb": "^3.2.0",
-    "globals": "^13.24.0",
+    "globals": "^17.15.0",
     "gulp": "^5.0.0",
     "gulp-autoprefixer": "^10.0.0",
     "gulp-babel": "^8.1.0",
