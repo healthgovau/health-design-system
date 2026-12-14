@@ -107,7 +107,7 @@ export const Featured = {
     ...Default.args,
     image: {
       link: true,
-      url: "/images/picsum-20-1865x1319.jpg",
+      url: "./images/picsum-20-1865x1319.jpg",
       width: 800,
       height: 450,
       ratio: 56.25,
@@ -159,7 +159,7 @@ export const VideoListing = {
     title: "Your stories",
     image: {
       link: true,
-      url: "/images/picsum-867-1280x720.jpg",
+      url: "./images/picsum-867-1280x720.jpg",
       width: 800,
       height: 450,
       ratio: 56.25,

@@ -18,7 +18,7 @@ export const Default = {
     title: "Hero title",
     summary:
       "Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam maxime eum, incidunt quisquam corrupti qui. Tempora, iste? Illum, unde. Assumenda incidunt voluptatum.",
-    image: "/images/hero_1600x900-alt.jpg",
+    image: "./images/hero_1600x900-alt.jpg",
     "cta-primary": "Primary call-to-action",
     "cta-secondary": "",
   },
@@ -29,7 +29,7 @@ export const InsetBox = {
   args: {
     ...Default.args,
     modifier: "inset-box",
-    image: "/images/hero_1600x900-alt.jpg",
+    image: "./images/hero_1600x900-alt.jpg",
   },
 };
 
@@ -38,7 +38,7 @@ export const InsetBoxOverlapping = {
   args: {
     ...Default.args,
     modifer: "inset-box-overlap",
-    image: "/images/hero_1098x898.png",
+    image: "./images/hero_1098x898.png",
   },
 };
 
@@ -47,7 +47,7 @@ export const Gradient = {
   args: {
     ...Default.args,
     modifier: "bg-gradient",
-    image: "/images/hero_1098x898.png",
+    image: "./images/hero_1098x898.png",
   },
 };
 
@@ -56,7 +56,7 @@ export const GradientVertical = {
   args: {
     ...Default.args,
     modifier: "bg-gradient--vertical",
-    image: "/images/hero_1600x900-alt.jpg",
+    image: "./images/hero_1600x900-alt.jpg",
     "cta-primary": "",
     "summary": "",
   },

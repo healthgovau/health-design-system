@@ -47,7 +47,7 @@ export const Campaign = {
     summary:
       "Mauris quis lacinia neque. Nullam tellus sapien, fringilla pharetra ligula et, vulputate luctus erat. Sed ac nibh lacinia, porta justo ac, dignissim dolor.",
     callout: "Callout button",
-    image: "/images/picsum-867-1920x700.jpg",
+    image: "./images/picsum-867-1920x700.jpg",
     color: "",
   },
   render: (args) => {

@@ -78,7 +78,7 @@ test("nested variant contexts retain default image attributes", async () => {
   const html = await renderStory("image", "BorderLink");
   assert.match(html, /class="image--link image--border"/);
   assert.match(html, /width="800" height="450"/);
-  assert.match(html, /data-src="\/images\/picsum-20-1865x1319.jpg"/);
+  assert.match(html, /data-src="\.\/images\/picsum-20-1865x1319.jpg"/);
 });
 
 test("native partials compose components with their explicit example data", async () => {
@@ -95,7 +95,7 @@ test("native partials compose components with their explicit example data", asyn
     (videos.match(/class="health-video__preview"/g) || []).length,
     3,
   );
-  assert.match(videos, /data-src="\/images\/picsum-867-1280x720.jpg"/);
+  assert.match(videos, /data-src="\.\/images\/picsum-867-1280x720.jpg"/);
   assert.match(
     await renderStory("search", "Default"),
     /health-loading--search/,
@@ -118,11 +118,34 @@ test("each story explicitly selects its alternate template", async () => {
 test("header paths and explicitly composed dark navigation resolve", async () => {
   assert.match(
     await renderStory("header", "Default"),
-    /src="\/images\/logo.svg"/,
+    /src="\.\/images\/logo.svg"/,
   );
   const dark = await renderStory("header", "Dark");
-  assert.match(dark, /src="\/images\/logo--reverse.svg"/);
+  assert.match(dark, /src="\.\/images\/logo--reverse.svg"/);
   assert.match(dark, /au-main-nav--dark/);
+});
+
+test("example images resolve within a Storybook subdirectory", async () => {
+  for (const name of [
+    "00-Intro/home",
+    "00-Intro/products-using-it",
+    "00-Intro/colours-and-variables",
+    "06-Templates/content-page",
+  ]) {
+    const stories = await server.ssrLoadModule(
+      `/storybook/stories/${name}.stories.js`,
+    );
+    const html = stories.default.render(stories.Default.args);
+    const paths = [...html.matchAll(/(?:src|href)="([^"]*\/images\/[^"]+)"/g)];
+    assert.ok(paths.length > 0, `No example images found in ${name}`);
+    for (const [, path] of paths) {
+      const resolved = new URL(path, "https://example.test/guide/iframe.html");
+      assert.ok(
+        resolved.pathname.startsWith("/guide/images/"),
+        `${name}: ${path}`,
+      );
+    }
+  }
 });
 
 test("component data is supplied by the caller, not by another story's defaults", async () => {
@@ -162,7 +185,7 @@ test("content page renders its components with explicit page data", async () => 
   const html = stories.default.render(stories.Default.args);
   for (const fragment of [
     "Skip to main content",
-    'src="/images/logo.svg"',
+    'src="./images/logo.svg"',
     "<h1>Tyrannosaurus</h1>",
     "On this page",
     "Accordion title",
@@ -187,7 +210,7 @@ test("content page renders its components with explicit page data", async () => 
   ]) {
     assert.ok(html.includes(fragment), `Missing page component: ${fragment}`);
   }
-  assert.match(html, /data-src="\/images\/picsum-20-1865x1319.jpg"/);
+  assert.match(html, /data-src="\.\/images\/picsum-20-1865x1319.jpg"/);
   assert.match(html, /data-src="https:\/\/picsum.photos\/id\/867\/800\/450"/);
   assert.match(html, /width="800" height="450"/);
 

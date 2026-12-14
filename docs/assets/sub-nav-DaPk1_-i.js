@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,I as n,S as r,a as i,l as a}from"./blocks-BUfIS3HS.js";import{n as o,t as s}from"./sub-nav.stories-UzNXvC5d.js";function c(e){let t={a:`a`,h1:`h1`,p:`p`,...n(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{of:o}),`
-`,(0,u.jsx)(t.h1,{id:`sub-navigation`,children:`Sub navigation`}),`
-`,(0,u.jsxs)(t.p,{children:[`Designed to work within the `,(0,u.jsx)(t.a,{href:`/story/components-page-regions-header--default`,children:`header`}),` component.`]})]})}function l(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=r(),t(),a(),s()})))()}d();export{l as default};

@@ -18,7 +18,7 @@ export const Default = {
   args: {
     publicationImage: {
       link: true,
-      url: "/images/picsum-20-1865x1319.jpg",
+      url: "./images/picsum-20-1865x1319.jpg",
       width: 800,
       height: 450,
       ratio: 56.25,
@@ -26,7 +26,7 @@ export const Default = {
     },
     videoImage: {
       link: true,
-      url: "/images/picsum-867-800x450.jpg",
+      url: "./images/picsum-867-800x450.jpg",
       ratio: 56.25,
       modifier: "image--link image--border",
       width: 800,
@@ -50,7 +50,7 @@ export const Publication = {
     ...Default.args,
     image: {
       link: true,
-      url: "/images/picsum-20-1865x1319.jpg",
+      url: "./images/picsum-20-1865x1319.jpg",
       width: 800,
       height: 450,
       ratio: 56.25,
@@ -67,7 +67,7 @@ export const Video = {
   args: {
     image: {
       link: true,
-      url: "/images/picsum-867-800x450.jpg",
+      url: "./images/picsum-867-800x450.jpg",
       ratio: 56.25,
       modifier: "image--link image--border",
       width: 800,

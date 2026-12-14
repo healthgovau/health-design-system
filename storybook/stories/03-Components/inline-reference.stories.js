@@ -18,7 +18,7 @@ export const Default = {
   args: {
     image: {
       link: true,
-      url: "/images/picsum-20-1865x1319.jpg",
+      url: "./images/picsum-20-1865x1319.jpg",
       width: 800,
       height: 450,
       ratio: 56.25,

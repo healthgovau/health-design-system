@@ -23,7 +23,7 @@ function processSidebarHeader() {
 
     // Create the logo element.
     const logo = document.createElement("img");
-    logo.src = "/images/dhda-crest-stacked-16-9.png";
+    logo.src = "./images/dhda-crest-stacked-16-9.png";
     logo.alt = "Health Design System Logo";
     logo.classList.add("hds-logo");
 

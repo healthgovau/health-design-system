@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,I as n,S as r,a as i,l as a}from"./blocks-BUfIS3HS.js";import{n as o,t as s}from"./footer.stories-tR0JDg-M.js";function c(e){let t={a:`a`,h1:`h1`,p:`p`,strong:`strong`,...n(),...e.components};return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsx)(i,{of:s}),`
-`,(0,u.jsx)(t.h1,{id:`footer`,children:`Footer`}),`
-`,(0,u.jsx)(t.p,{children:(0,u.jsxs)(t.strong,{children:[`⭐ `,(0,u.jsx)(t.a,{href:`https://gold.designsystemau.org/components/footer/`,rel:`nofollow`,children:`Design System - Footer`})]})})]})}function l(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,u.jsx)(t,{...e,children:(0,u.jsx)(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=r(),t(),a(),o()})))()}d();export{l as default};

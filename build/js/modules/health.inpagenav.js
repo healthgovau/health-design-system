@@ -18,15 +18,6 @@ var health = health || {};
         spy: false
       };
       $(selector).anchorific(config);
-
-      // Listen for a custom event to update in page nav instances. This is used
-      // by Storybook which loads components dynamically after the initial page
-      // load. @todo Consider removing this as it is not needed outside of
-      // Storybook.
-      document.addEventListener("hds:inpagenav:update", function () {
-        alert("hi there");
-        $(selector).anchorific(config);
-      });
     }
   };
 })(jQuery);

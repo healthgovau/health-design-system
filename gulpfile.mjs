@@ -120,29 +120,29 @@ function js() {
     .pipe(dest(`${options.paths.dist}js/modules`));
 }
 
-function styleGuide() {
-  return src(`${options.paths.dist}**`).pipe(
-    dest(`${options.paths.styleGuide}public/build`),
-  );
-}
+// function styleGuide() {
+//   return src(`${options.paths.dist}**`).pipe(
+//     dest(`${options.paths.styleGuide}public/build`),
+//   );
+// }
 
-function cssStyleGuide() {
-  return src(`${options.paths.styleGuide}/theme/*.scss`)
-    .pipe(sass().on("error", sass.logError))
-    .pipe(autoprefixer())
-    .pipe(rename("theme.css"))
-    .pipe(dest(`${options.paths.styleGuide}public/themes/health`));
-}
+// function cssStyleGuide() {
+//   return src(`${options.paths.styleGuide}/theme/*.scss`)
+//     .pipe(sass().on("error", sass.logError))
+//     .pipe(autoprefixer())
+//     .pipe(rename("theme.css"))
+//     .pipe(dest(`${options.paths.styleGuide}public/themes/health`));
+// }
 
 // ===================================
 // Watch
 // ===================================
 
 function watching() {
-  watch([`${options.paths.js}src/*.js`], series(jsClean, js, styleGuide));
+  watch([`${options.paths.js}src/*.js`], series(jsClean, js));
   watch(
     [`${options.paths.sass}**/*.scss`],
-    series(cssClean, parallel(cssDev, cssProd), styleGuide),
+    series(cssClean, parallel(cssDev, cssProd)),
   );
 }
 
@@ -156,8 +156,6 @@ export default series(
     series(cssClean, parallel(cssDev, cssProd)),
     libraries,
   ),
-  styleGuide,
-  cssStyleGuide,
 );
 
 export { watching as watch };
