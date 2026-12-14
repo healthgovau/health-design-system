@@ -180,17 +180,17 @@ ESLint uses an Airbnb-compatible flat configuration with Prettier formatting.
 
 A component has two parts:
 
-1. Component implementation: markup, styling, behavior, and JavaScript in `source/`.
+1. Component implementation: component markup, styling, and behavior in `source/`.
 2. Storybook integration: examples, metadata, and documentation in `storybook/`.
 
-The following files are typical for a component named `my-component`.
+The following files are typical for a component.
 
 ### Component files
 
 | Path | Purpose |
 | --- | --- |
-| `source/templates/03-Components/my-component/my-component.hbs` | Default Handlebars markup. |
-| `source/templates/03-Components/my-component/my-component--progress.hbs` | Optional markup for a `Progress` variant. |
+| `source/templates/03-Components/my-component/my-component.hbs` | Default component markup. |
+| `source/templates/03-Components/my-component/my-component--progress.hbs` | Optional markup for the "progress" variant of the component.  |
 | `source/js/src/health.my-component.js` | Optional custom JavaScript. |
 | `source/sass/components/@health/_health-my-component.scss` | Optional custom styles. Import this partial from `_components.scss` for it to be compiled. |
 
@@ -200,14 +200,14 @@ The following files are typical for a component named `my-component`.
 | --- | --- |
 | `storybook/stories/03-Components/my-component.stories.js` | Registers the component and variants in Storybook. |
 | `storybook/stories/03-Components/my-component.mdx` | Optional component documentation. |
-| `storybook/stories/03-Components/my-component--default.md` | Optional notes for the default variant. |
-| `storybook/stories/03-Components/my-component--progress.md` | Optional notes for the progress variant. |
+| `storybook/stories/03-Components/my-component--default.md` | Optional notes for the default variant. The content in this file will appear in the Notes panel for the default variant. |
+| `storybook/stories/03-Components/my-component--progress.md` | Optional notes for the default variant. The content in this file will appear in the Notes panel for the progress variant. |
 
-Templates use the [Handlebars](https://handlebarsjs.com/) template framework. Use `compileTemplate()` from [storybook/handlebars.js](storybook/handlebars.js) when rendering templates in stories.
+Templates use the [Handlebars](https://handlebarsjs.com/) template framework. Use `compileTemplate()` from [storybook/handlebars.js](storybook/handlebars.js) when rendering templates in stories as it supports nested templates.
 
 ## Publish the npm package
 
-Publishing requires a WSL2 environment.
+The following instructions are for a WSL2 environment.
 
 Log in to npm:
 
