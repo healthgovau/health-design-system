@@ -28,7 +28,7 @@
     "dompurify": "^3.5.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-import-resolver-node": "^0.3.9",
+    "eslint-import-resolver-node": "^0.4.0",
     "eslint-plugin-import-x": "^4.19.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-yml": "^3.10.1",
