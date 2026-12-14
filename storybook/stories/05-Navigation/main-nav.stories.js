@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import mainNavTemplate from "../../../source/templates/05-Navigation/main-nav/main-nav.hbs?raw";
 import mainNavDropDownTemplate from "../../../source/templates/05-Navigation/main-nav/main-nav--drop-down.hbs?raw";

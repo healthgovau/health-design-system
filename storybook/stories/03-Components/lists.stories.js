@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import listsTemplate from "../../../source/templates/03-Components/lists/lists.hbs?raw";
 import listsDefinitionListTemplate from "../../../source/templates/03-Components/lists/lists--definition-list.hbs?raw";

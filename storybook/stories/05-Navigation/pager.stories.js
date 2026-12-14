@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import pagerTemplate from "../../../source/templates/05-Navigation/pager/pager.hbs?raw";
 

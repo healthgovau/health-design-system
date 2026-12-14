@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import abbreviationsTemplate from "../../../source/templates/02-Typography/abbreviations/abbreviations.hbs?raw";
 

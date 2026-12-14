@@ -1,8 +1,8 @@
-import Handlebars from 'handlebars';
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import templateSource from '../../../source/templates/03-Components/file/file.hbs?raw';
 
-const renderFile = Handlebars.compile(templateSource);
+const renderFile = compileTemplate(templateSource);
 
 export default {
   title: 'Components/File',

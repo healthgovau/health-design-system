@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import spacingTemplate from "../../../source/templates/03-Components/utilities/spacing/spacing.hbs?raw";
 import defaultNotes from "./spacing--default.notes.md?raw";

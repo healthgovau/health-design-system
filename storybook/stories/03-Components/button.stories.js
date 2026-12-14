@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import buttonTemplate from "../../../source/templates/03-Components/form-controls/button/button.hbs?raw";
 import stickyButtonTemplate from "../../../source/templates/03-Components/form-controls/button/button--sticky.hbs?raw";

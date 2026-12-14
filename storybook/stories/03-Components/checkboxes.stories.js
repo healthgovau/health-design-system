@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import checkboxesTemplate from "../../../source/templates/03-Components/form-controls/checkboxes/checkboxes.hbs?raw";
 

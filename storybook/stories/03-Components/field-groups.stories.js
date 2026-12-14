@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import fieldGroupsTemplate from "../../../source/templates/03-Components/metadata/field-groups/field-groups.hbs?raw";
 

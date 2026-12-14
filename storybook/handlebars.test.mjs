@@ -9,7 +9,7 @@ const server = await createServer({
 });
 after(() => server.close());
 
-const { compileTemplate } = await server.ssrLoadModule(
+const { default: compileTemplate } = await server.ssrLoadModule(
   "/storybook/handlebars.js",
 );
 

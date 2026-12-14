@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import campaignPageTemplate from "../../../source/templates/06-Templates/campaign-page/campaign-page.hbs?raw";
 import { Simple as Header } from "../03-Components/header.stories";

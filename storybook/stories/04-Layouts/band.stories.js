@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import bandTemplate from "../../../source/templates/04-Layouts/band/band.hbs?raw";
 import bandCardsCallToActionTemplate from "../../../source/templates/04-Layouts/band/band--cards-call-to-action.hbs?raw";

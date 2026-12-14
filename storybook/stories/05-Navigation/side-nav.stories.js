@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import sideNavTemplate from "../../../source/templates/05-Navigation/side-nav/side-nav.hbs?raw";
 import sideNavAccordionTemplate from "../../../source/templates/05-Navigation/side-nav/side-nav--accordion.hbs?raw";

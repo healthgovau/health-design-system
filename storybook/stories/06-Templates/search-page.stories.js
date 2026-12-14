@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import searchPageTemplate from "../../../source/templates/06-Templates/search-page/search-page.hbs?raw";
 import { Default as Header } from "../03-Components/header.stories";

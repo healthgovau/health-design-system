@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import templateSource from "../../../source/templates/03-Components/form-controls/select/select.hbs?raw";
 

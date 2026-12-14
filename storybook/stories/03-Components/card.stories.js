@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import cardTemplate from "../../../source/templates/03-Components/card/card.hbs?raw";
 import cardNoImageTemplate from "../../../source/templates/03-Components/card/card--no-image.hbs?raw";

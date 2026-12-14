@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import pageAlertsTemplate from "../../../source/templates/03-Components/page-alerts/page-alerts.hbs?raw";
 

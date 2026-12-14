@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import coloursAndVariablesTemplate from "../../../source/templates/00-Intro/colours-and-variables/colours-and-variables.hbs?raw";
 

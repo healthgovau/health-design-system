@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import formPageTemplate from "../../../source/templates/06-Templates/form-page/form-page.hbs?raw";
 import formPageStickyButtonTemplate from "../../../source/templates/06-Templates/form-page/form-page--sticky-button.hbs?raw";

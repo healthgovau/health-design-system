@@ -1,5 +1,5 @@
 import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import filterTemplate from "../../../source/templates/03-Components/filter/filter.hbs?raw";
 

@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import textAreaTemplate from "../../../source/templates/03-Components/form-controls/text-area/text-area.hbs?raw";
 import textAreaCounterTemplate from "../../../source/templates/03-Components/form-controls/text-area/text-area--counter.hbs?raw";

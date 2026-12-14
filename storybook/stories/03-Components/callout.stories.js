@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import calloutTemplate from "../../../source/templates/03-Components/callout/callout.hbs?raw";
 import calloutSimpleTemplate from "../../../source/templates/03-Components/callout/callout--simple.hbs?raw";

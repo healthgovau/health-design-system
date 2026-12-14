@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import subNavTemplate from "../../../source/templates/03-Components/page-regions/_sub-nav/sub-nav.hbs?raw";
 

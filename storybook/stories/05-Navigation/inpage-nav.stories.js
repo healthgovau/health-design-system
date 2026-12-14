@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import inpageNavTemplate from "../../../source/templates/05-Navigation/inpage-nav/inpage-nav.hbs?raw";
 import inpageNavDynamicTemplate from "../../../source/templates/05-Navigation/inpage-nav/inpage-nav--dynamic.hbs?raw";

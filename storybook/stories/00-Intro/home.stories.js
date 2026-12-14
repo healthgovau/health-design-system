@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import homeTemplate from "../../../source/templates/00-Intro/home/home.hbs?raw";
 

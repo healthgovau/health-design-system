@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import stepIndicatorTemplate from "../../../source/templates/03-Components/step-indicator/step-indicator.hbs?raw";
 import stepIndicatorProgressTemplate from "../../../source/templates/03-Components/step-indicator/step-indicator--progress.hbs?raw";

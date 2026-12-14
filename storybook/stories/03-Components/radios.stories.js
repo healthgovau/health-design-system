@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import radiosTemplateSource from "../../../source/templates/03-Components/form-controls/radios/radios.hbs?raw";
 

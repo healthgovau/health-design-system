@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import videoTemplate from "../../../source/templates/03-Components/video/video.hbs?raw";
 import videoPreviewTemplate from "../../../source/templates/03-Components/video/video--preview.hbs?raw";

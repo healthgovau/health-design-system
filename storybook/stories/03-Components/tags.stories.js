@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import tagsTemplate from "../../../source/templates/03-Components/tags/tags.hbs?raw";
 import tagsLinkedTemplate from "../../../source/templates/03-Components/tags/tags--linked.hbs?raw";

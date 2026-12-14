@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import bookNavTemplate from "../../../source/templates/05-Navigation/book-nav/book-nav.hbs?raw";
 

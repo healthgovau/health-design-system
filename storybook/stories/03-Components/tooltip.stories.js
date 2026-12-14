@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import tooltipTemplate from "../../../source/templates/03-Components/tooltip/tooltip.hbs?raw";
 import tooltipWithArrowTemplate from "../../../source/templates/03-Components/tooltip/tooltip--with-arrow.hbs?raw";

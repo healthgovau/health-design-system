@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import linkTemplate from "../../../source/templates/03-Components/link/link.hbs?raw";
 import linkCallToActionListTemplate from "../../../source/templates/03-Components/link/link--call-to-action-list.hbs?raw";

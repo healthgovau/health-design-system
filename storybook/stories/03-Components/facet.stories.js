@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import facetTemplate from '../../../source/templates/03-Components/facet/facet.hbs?raw';
 

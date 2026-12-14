@@ -1,4 +1,4 @@
-import { compileTemplate } from '../../handlebars';
+import compileTemplate from '../../handlebars';
 import { componentDecorator } from '../../decorators';
 import backToTopTemplate from '../../../source/templates/03-Components/back-to-top/back-to-top.hbs?raw';
 

@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import breadcrumbTemplate from "../../../source/templates/05-Navigation/breadcrumb/breadcrumb.hbs?raw";
 

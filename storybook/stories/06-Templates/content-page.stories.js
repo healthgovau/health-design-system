@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { fullPageDecorator } from "../../decorators";
 import contentPageTemplate from "../../../source/templates/06-Templates/content-page/content-page.hbs?raw";
 import contentPageQuickExitTemplate from "../../../source/templates/06-Templates/content-page/content-page--with-quick-exit.hbs?raw";

@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import subtitleTemplate from "../../../source/templates/03-Components/subtitle/subtitle.hbs?raw";
 

@@ -1,4 +1,4 @@
-import { compileTemplate } from "../../handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import accordionGroupTemplate from "../../../source/templates/03-Components/accordion-group/accordion-group.hbs?raw";
 

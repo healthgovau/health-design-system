@@ -1,8 +1,8 @@
-import Handlebars from "handlebars";
+import compileTemplate from "../../handlebars";
 import { componentDecorator } from "../../decorators";
 import paragraphSource from "../../../source/templates/02-Typography/paragraph/paragraph.hbs?raw";
 
-const renderParagraph = Handlebars.compile(paragraphSource);
+const renderParagraph = compileTemplate(paragraphSource);
 
 export default {
   title: "Components/Typography/Paragraph",
