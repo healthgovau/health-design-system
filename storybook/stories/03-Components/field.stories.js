@@ -27,10 +27,6 @@ export const StackedLabelWithIcon = {
     ...Default.args,
     modifier: "health-field--icon",
   },
-  render: (args) => {
-    const template = compileTemplate(fieldIconsTemplate);
-    return template(args);
-  },
 };
 
 export const Inline = {
@@ -45,10 +41,6 @@ export const InlineLabelWithIcon = {
   args: {
     ...Default.args,
     modifier: "health-field--inline health-field--icon",
-  },
-  render: (args) => {
-    const template = compileTemplate(fieldIconsTemplate);
-    return template(args);
   },
 };
 
