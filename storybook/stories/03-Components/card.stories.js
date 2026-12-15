@@ -27,10 +27,10 @@ export default {
 export const Default = {
   args: {
     class: "",
-    title: "Card Title",
-    content: "Card content goes here.",
-    date: "2024-06-05",
-    tag: "Tag",
+    title: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
+    content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.`,
+    date: "20 July 2019",
+    tag: "News",
   },
 };
 
@@ -52,6 +52,7 @@ export const NotClickable = {
   },
   args: {
     ...Default.args,
+    content: `The default card is a single clickable element but this one allows individual elements to be clickable. This supports multiple links and actions.`,
   },
   render: (args) => {
     const template = compileTemplate(cardNoClickTemplate);
@@ -78,6 +79,10 @@ export const Highlight = {
     content: "This card includes a highlight keyline.",
     class: "health-card--highlight",
   },
+  render: (args) => {
+    const template = compileTemplate(cardNoImageTemplate);
+    return template(args);
+  },
 };
 
 export const Centred = {
@@ -101,8 +106,7 @@ export const Horizontal = {
     date: "20 July 2019",
     tag: "News",
     content: "This card presents image and body side-by-side.",
-    class:
-      "health-card--clickable health-card--shadow health-card--horizontal",
+    class: "health-card--clickable health-card--shadow health-card--horizontal",
   },
 };
 
@@ -189,6 +193,7 @@ export const MultipleLinks = {
   args: {
     ...Default.args,
     content: "This card contains multiple links.",
+    title: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur",
   },
   tags: ["wip"],
   render: (args) => {

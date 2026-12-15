@@ -9,6 +9,7 @@ function visualRegressionTest(urls) {
           await page.setViewportSize(viewport);
         }
         await page.goto(path);
+        await expect(page.locator('body')).toHaveClass(/\bsb-show-main\b/);
         await expect(page).toHaveScreenshot(file, { fullPage: true });
       });
     });
