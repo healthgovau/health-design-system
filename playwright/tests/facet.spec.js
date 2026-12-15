@@ -6,6 +6,7 @@ const viewport = {
 };
 const components = [
   {
+    id: "components-facet--default",
     description: "Facet",
     path: "/components/preview/facet",
     file: "facet.webp",

@@ -171,7 +171,7 @@ ESLint uses an Airbnb-compatible flat configuration with Prettier formatting.
 | `source/sass/` | SASS source used to generate component styles. |
 | `source/sass/components/@gov.au/` | Overrides for styles inherited from the Gold Design System. |
 | `source/sass/components/@health/` | Styles for HDS-specific components. |
-| `source/templates/` | Handlebars templates and introductory page markup. |
+| `source/templates/` | Component templates and introductory page markup. |
 | `storybook/` | Storybook helpers and configuration. |
 | `storybook/stories/` | Component and page stories. |
 | `storybook/handlebars.js` | Exposes `compileTemplate()` for rendering Handlebars templates and partials. |

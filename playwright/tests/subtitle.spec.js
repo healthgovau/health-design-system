@@ -7,6 +7,7 @@ const viewport = {
 
 const components = [
   {
+    id: "components-subtitle--default",
     description: "Subtitle",
     path: "/components/preview/subtitle",
     file: "subtitle.webp",

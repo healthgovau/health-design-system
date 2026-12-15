@@ -5,6 +5,10 @@
  * and server/build configuration.
  */
 const config = {
+  core: {
+    allowedHosts: ["host.docker.internal"],
+    disableTelemetry: true,
+  },
   stories: [
     "../storybook/stories/**/*.stories.js",
     "../storybook/stories/**/*.mdx",

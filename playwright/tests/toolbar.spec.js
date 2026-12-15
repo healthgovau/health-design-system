@@ -7,6 +7,7 @@ const viewport = {
 
 const components = [
   {
+    id: "components-toolbar--default",
     description: "Toolbar",
     path: "/components/preview/toolbar",
     file: "toolbar.webp",

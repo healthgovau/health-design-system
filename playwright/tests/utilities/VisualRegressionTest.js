@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 function visualRegressionTest(urls) {
-  urls.forEach(({ description, path, file, viewport = null }) => {
+  urls.forEach(({ description, id, file, viewport = null }) => {
     test.describe(description, () => {
       test(`successfully loads`, async ({ page }) => {
+        const path = `/iframe.html?id=${id}&viewMode=story`;
         if (viewport) {
           await page.setViewportSize(viewport);
         }

@@ -7,6 +7,7 @@ const viewport = {
 
 const components = [
   {
+    id: "components-figure--default",
     description: "Figure",
     path: "/components/preview/figure",
     file: "figure.webp",
