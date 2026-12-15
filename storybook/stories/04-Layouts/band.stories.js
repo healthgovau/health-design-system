@@ -1,5 +1,5 @@
 import compileTemplate from "../../handlebars";
-import { fullPageDecorator } from "../../decorators";
+import { componentDecorator } from "../../decorators";
 import bandTemplate from "../../../source/templates/04-Layouts/band/band.hbs?raw";
 import bandCardsCallToActionTemplate from "../../../source/templates/04-Layouts/band/band--cards-call-to-action.hbs?raw";
 import bandHotlineTemplate from "../../../source/templates/04-Layouts/band/band--hotline.hbs?raw";
@@ -13,7 +13,7 @@ import bandVideoListingTemplate from "../../../source/templates/04-Layouts/band/
 
 export default {
   title: 'Components/Layouts/Band',
-  decorators: [fullPageDecorator],
+  decorators: [componentDecorator],
   parameters: {
     layout: "fullscreen",
   },
