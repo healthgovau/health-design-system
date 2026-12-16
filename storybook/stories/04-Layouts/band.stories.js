@@ -105,6 +105,7 @@ export const CardsResources = {
 export const Featured = {
   args: {
     ...Default.args,
+    title: "Featured resource",
     image: {
       link: true,
       url: "./images/picsum-20-1865x1319.jpg",
