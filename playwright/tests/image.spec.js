@@ -26,6 +26,7 @@ const components = [
     path: '/components/preview/image--link',
     file: "image--link.webp",
     viewport,
+    hover: "img",
   },
   {
     id: "components-image--border-link",
@@ -33,6 +34,7 @@ const components = [
     path: '/components/preview/image--border-link',
     file: "image--border-link.webp",
     viewport,
+    hover: "img",
   },
 ];
 

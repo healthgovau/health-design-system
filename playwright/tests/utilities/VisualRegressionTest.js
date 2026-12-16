@@ -1,7 +1,7 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
 function visualRegressionTest(urls) {
-  urls.forEach(({ description, id, file, viewport = null }) => {
+  urls.forEach(({ description, id, file, viewport = null, hover = null }) => {
     test.describe(description, () => {
       test(`successfully loads`, async ({ page }) => {
         const path = `/iframe.html?id=${id}&viewMode=story`;
@@ -9,7 +9,10 @@ function visualRegressionTest(urls) {
           await page.setViewportSize(viewport);
         }
         await page.goto(path);
-        await expect(page.locator('body')).toHaveClass(/\bsb-show-main\b/);
+        if (hover) {
+          await page.hover(hover);
+        }
+        await expect(page.locator("body")).toHaveClass(/\bsb-show-main\b/);
         await expect(page).toHaveScreenshot(file, { fullPage: true });
       });
     });
