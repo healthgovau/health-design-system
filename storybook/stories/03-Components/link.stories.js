@@ -13,6 +13,13 @@ export default {
 };
 
 export const Default = {
+  args: {
+    type: "",
+    modifier: "",
+  },
+};
+
+export const Primary = {
   name: "Primary",
   args: {
     type: "Primary",
