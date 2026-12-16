@@ -1,8 +1,8 @@
 import test from "./utilities/VisualRegressionTest";
 
 const viewport = {
-  width: 400,
-  height: 570,
+  width: 600,
+  height: 500,
 };
 
 const components = [
@@ -11,6 +11,7 @@ const components = [
     description: "Tooltip",
     file: "tooltip.webp",
     viewport,
+    hover: ".health-references__link >> nth=-1",
   },
 ];
 
