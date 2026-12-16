@@ -88,7 +88,14 @@ async function waitForImages(page) {
  * @param {array<{description: string, id: string, file: string, viewport?: object, hover?: string}>} urls
  */
 function visualRegressionTest(urls) {
-  urls.forEach(({ description, id, file, viewport = null, hover = null }) => {
+  urls.forEach(({
+    description,
+    id,
+    file,
+    viewport = null,
+    click = null,
+    hover = null,
+  }) => {
     test.describe(description, () => {
       test(`successfully loads`, async ({ page }) => {
         const path = `/iframe.html?id=${id}&viewMode=story`;
@@ -98,6 +105,9 @@ function visualRegressionTest(urls) {
         await page.goto(path);
         if (hover) {
           await page.hover(hover);
+        }
+        if (click) {
+          await page.click(click);
         }
         await expect(page.locator("body")).toHaveClass(/\bsb-show-main\b/);
         await waitForImages(page);

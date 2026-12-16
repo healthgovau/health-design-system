@@ -11,6 +11,7 @@ const components = [
     description: "Toolbar",
     file: "toolbar.webp",
     viewport,
+    click: "#health-toolbar__share",
   },
 ];
 
