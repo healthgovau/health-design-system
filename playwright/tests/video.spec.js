@@ -17,14 +17,12 @@ const components = [
   {
     id: "components-video--default",
     description: "Video - Default",
-    path: "/components/preview/video--default",
     file: "video--default.webp",
     viewport,
   },
   {
     id: "components-video--preview",
     description: "Video - Preview",
-    path: "/components/preview/video--preview",
     file: "video--preview.webp",
     viewport,
   },

@@ -9,7 +9,6 @@ const components = [
   {
     id: "components-filter--default",
     description: "Filter",
-    path: "/components/preview/filter",
     file: "filter.webp",
     viewport,
   }

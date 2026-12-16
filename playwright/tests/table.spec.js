@@ -9,7 +9,6 @@ const components = [
   {
     id: "components-table--default",
     description: "Table",
-    path: "/components/preview/table",
     file: "table.webp",
     viewport,
   },

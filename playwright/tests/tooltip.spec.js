@@ -9,7 +9,6 @@ const components = [
   {
     id: "components-tooltip--default",
     description: "Tooltip",
-    path: "/components/preview/tooltip",
     file: "tooltip.webp",
     viewport,
   },

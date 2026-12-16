@@ -9,14 +9,12 @@ const components = [
   {
     id: "components-tags--default",
     description: "Tags - Default",
-    path: "/components/preview/tags--default",
     file: "tags--default.webp",
     viewport,
   },
   {
     id: "components-tags--linked",
     description: "Tags - Linked",
-    path: "/components/preview/tags--linked",
     file: "tags--linked.webp",
     viewport,
   }

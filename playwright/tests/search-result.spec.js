@@ -9,7 +9,6 @@ const components = [
   {
     id: "components-search-result--default",
     description: "Search Result",
-    path: "/components/preview/search-result",
     file: "search-result.webp",
     viewport,
   },

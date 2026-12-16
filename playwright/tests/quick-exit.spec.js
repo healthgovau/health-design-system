@@ -9,7 +9,6 @@ const components = [
   {
     id: "components-quick-exit--default",
     description: "Quick Exit",
-    path: "/components/preview/quick-exit",
     file: "quick-exit.webp",
     viewport,
   },

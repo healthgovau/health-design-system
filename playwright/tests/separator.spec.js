@@ -9,7 +9,6 @@ const components = [
   {
     id: "components-separator--default",
     description: "Separator",
-    path: "/components/preview/separator",
     file: "separator.webp",
     viewport,
   },
