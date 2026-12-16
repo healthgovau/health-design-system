@@ -13,7 +13,6 @@ export default {
 };
 
 export const Default = {
-  name: "Hero title",
   args: {
     title: "Hero title",
     summary:
@@ -37,7 +36,7 @@ export const InsetBoxOverlapping = {
   name: "Hero inset box (overlapping)",
   args: {
     ...Default.args,
-    modifer: "inset-box-overlap",
+    modifier: "inset-box-overlap",
     image: "./images/hero_1098x898.png",
   },
 };
@@ -58,6 +57,6 @@ export const GradientVertical = {
     modifier: "bg-gradient--vertical",
     image: "./images/hero_1600x900-alt.jpg",
     "cta-primary": "",
-    "summary": "",
+    summary: "",
   },
 };
