@@ -18,6 +18,13 @@ export default {
   render: (args) => renderParagraph(args),
 };
 
+export const Default = {
+  args: {
+    name: "Default",
+    modifier: "",
+  },
+};
+
 export const Introduction = {
   args: {
     name: "Introduction",
