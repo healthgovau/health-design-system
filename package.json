@@ -69,7 +69,7 @@
     "playwright:build": "docker compose -f playwright/compose.yml build",
     "playwright:open": "playwright show-report playwright/report",
     "playwright:reference": "sh scripts/playwright_test_runner.sh reference",
-    "playwright:run": "sh scripts/playwright_test_runner.sh",
+    "playwright:run": "sh scripts/playwright_test_runner.sh run",
     "playwright:ui": "node playwright/scripts/docker-ui.mjs",
     "storybook:run": "storybook dev -p 6006",
     "storybook:build": "storybook build -o docs",

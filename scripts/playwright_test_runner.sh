@@ -14,18 +14,22 @@ case "$mode" in
         ;;
 esac
 
+if [ "$#" -gt 0 ]; then
+    shift
+fi
+
 run_playwright() {
     if [ "$mode" = "reference" ]; then
-        docker compose -f playwright/compose.yml run --rm --user "$(id -u):$(id -g)" -e PLAYWRIGHT_USE_REFERENCE_URL=true playwright test --update-snapshots=all
+        docker compose -f playwright/compose.yml run --rm --user "$(id -u):$(id -g)" -e PLAYWRIGHT_USE_REFERENCE_URL=true playwright test --update-snapshots=all "$@"
     else
-        docker compose -f playwright/compose.yml run --rm --user "$(id -u):$(id -g)" playwright test
+        docker compose -f playwright/compose.yml run --rm --user "$(id -u):$(id -g)" playwright test "$@"
     fi
 }
 
 if curl --head --silent --fail http://127.0.0.1:6006 2> /dev/null;
     then
        echo "Running Storybook instance detected. Continuing with tests..."
-       run_playwright
+       run_playwright "$@"
     else
         echo "Running Storybook instance not detected."
         printf "Start it now? [y/N] "
@@ -48,7 +52,7 @@ if curl --head --silent --fail http://127.0.0.1:6006 2> /dev/null;
                 exit 1
             fi
 
-            run_playwright
+            run_playwright "$@"
             test_status=$?
 
             kill -- "-$storybook_pid" 2> /dev/null
