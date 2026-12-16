@@ -36,6 +36,14 @@ export const Inline = {
   },
 };
 
+export const InlineCommaSeparated = {
+  name: "Inline - comma separated",
+  args: {
+    ...Default.args,
+    modifier: "health-field--inline-comma-separated",
+  },
+};
+
 export const InlineLabelWithIcon = {
   name: "Inline (label with icon)",
   args: {
