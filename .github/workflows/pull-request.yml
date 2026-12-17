@@ -9,6 +9,7 @@ on:
       - 1.x
       - 2.x
       - 3.x
+      - 4.x
       - master
 jobs:
   cname_exists:
@@ -16,6 +17,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Check the CNAME file used by Github pages exists
         run: sh scripts/cname.sh
+  tests:
+    name: Regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout codebase
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run Handlebars tests
+        run: npm run storybook:test
+      - name: Build Playwright container
+        run: npm run playwright:build
+      - name: Start Storybook and run Playwright tests
+        shell: bash
+        run: |
+          set -m
+          npm run storybook:run -- --host 0.0.0.0 --ci > /tmp/storybook.log 2>&1 &
+          storybook_pid=$!
+          trap 'kill -- "-$storybook_pid" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 60); do
+            if curl --head --silent --fail http://127.0.0.1:6006 > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          if ! curl --head --silent --fail http://127.0.0.1:6006 > /dev/null; then
+            cat /tmp/storybook.log
+            exit 1
+          fi
+
+          npm run playwright:run
