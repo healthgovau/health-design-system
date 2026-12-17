@@ -12,35 +12,40 @@ after(() => server.close());
 const { default: compileTemplate } = await server.ssrLoadModule(
   "/storybook/handlebars.js",
 );
-
-async function renderStory(file, name, args) {
-  const stories = await server.ssrLoadModule(
-    `/storybook/stories/${file}.stories.js`,
-  );
-  const story = stories[name];
-  return (story.render || stories.default.render)(args || story.args);
-}
+const { getStory, getStoryModule, renderStory } = await server.ssrLoadModule(
+  "/storybook/story-test-utils.js",
+);
 
 test("default card renders its configured and updated card data", async () => {
-  const { Default } = await server.ssrLoadModule(
-    "/storybook/stories/03-Components/card.stories.js",
+  const { story: Default } = await getStory("Components/Card", "Default");
+  const html = await renderStory("Components/Card", "Default");
+  assert.match(
+    html,
+    /class="health-card__link" href="#">Nemo enim ipsam voluptatem quia voluptas sit aspernatur<\/a>/,
   );
-  const html = Default.render(Default.args);
-  assert.match(html, /class="health-card__link" href="#">Card Title<\/a>/);
-  assert.match(html, /Card content goes here\./);
-  assert.match(html, /2024-06-05/);
-  assert.match(html, /class="health-card__tag">Tag/);
+  assert.match(
+    html,
+    /Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam\./,
+  );
+  assert.match(html, /20 July 2019/);
+  assert.match(html, /class="health-card__tag">News/);
 
-  const updated = Default.render({
-    card: { ...Default.args.card, title: "Updated title" },
+  const updated = await renderStory("Components/Card", "Default", {
+    ...Default.args,
+    title: "Updated title",
   });
-  assert.match(updated, /class="health-card__link" href="#">Updated title<\/a>/);
+  assert.match(
+    updated,
+    /class="health-card__link" href="#">Updated title<\/a>/,
+  );
 });
 
 test("card variant notes are available to the notes panel", async () => {
-  const { NotClickable, Borderless } = await server.ssrLoadModule(
-    "/storybook/stories/03-Components/card.stories.js",
+  const { story: NotClickable } = await getStory(
+    "Components/Card",
+    "NotClickable",
   );
+  const { story: Borderless } = await getStory("Components/Card", "Borderless");
   assert.equal(
     NotClickable.parameters.notes.trim(),
     "This card variant removes click focus from the whole card. This is to accommodate multiple links.",
@@ -52,10 +57,22 @@ test("card variant notes are available to the notes panel", async () => {
 });
 
 test("spacing variant notes are available to the notes panel", async () => {
-  const { Default, StandardGap, StandardGapMobileOnly, StandardGapBottom } =
-    await server.ssrLoadModule(
-      "/storybook/stories/03-Components/spacing.stories.js",
-    );
+  const { story: Default } = await getStory(
+    "Components/Utilities/Spacing",
+    "Default",
+  );
+  const { story: StandardGap } = await getStory(
+    "Components/Utilities/Spacing",
+    "StandardGap",
+  );
+  const { story: StandardGapMobileOnly } = await getStory(
+    "Components/Utilities/Spacing",
+    "StandardGapMobileOnly",
+  );
+  const { story: StandardGapBottom } = await getStory(
+    "Components/Utilities/Spacing",
+    "StandardGapBottom",
+  );
   assert.equal(
     Default.parameters.notes.trim(),
     "Default spacing applied to the body.",
@@ -75,77 +92,88 @@ test("spacing variant notes are available to the notes panel", async () => {
 });
 
 test("nested variant contexts retain default image attributes", async () => {
-  const html = await renderStory("image", "BorderLink");
+  const html = await renderStory("Components/Image", "BorderLink");
   assert.match(html, /class="image--link image--border"/);
   assert.match(html, /width="800" height="450"/);
   assert.match(html, /data-src="\.\/images\/picsum-20-1865x1319.jpg"/);
 });
 
 test("native partials compose components with their explicit example data", async () => {
-  const cards = await renderStory("band", "CardsResources");
+  const cards = await renderStory("Components/Layouts/Band", "CardsResources");
   assert.equal((cards.match(/class="health-card /g) || []).length, 4);
   assert.match(cards, /class="health-card__link" href="#">[^<]+/);
 
-  const imageCards = await renderStory("band", "CardsImage");
+  const imageCards = await renderStory("Components/Layouts/Band", "CardsImage");
   assert.equal((imageCards.match(/class="health-card /g) || []).length, 5);
   assert.equal((imageCards.match(/health-card--horizontal/g) || []).length, 2);
 
-  const videos = await renderStory("band", "VideoListing");
+  const videos = await renderStory("Components/Layouts/Band", "VideoListing");
   assert.equal(
     (videos.match(/class="health-video__preview"/g) || []).length,
     3,
   );
   assert.match(videos, /data-src="\.\/images\/picsum-867-1280x720.jpg"/);
   assert.match(
-    await renderStory("search", "Default"),
+    await renderStory("Components/Search", "Default"),
     /health-loading--search/,
   );
 });
 
 test("each story explicitly selects its alternate template", async () => {
-  assert.match(await renderStory("step-indicator", "Numbered"), /<ol>/);
   assert.match(
-    await renderStory("step-indicator", "Progress"),
+    await renderStory("Components/Step indicator", "Numbered"),
+    /<ol>/,
+  );
+  assert.match(
+    await renderStory("Components/Step indicator", "Progress"),
     /data-counter-start="5"/,
   );
   assert.match(
-    await renderStory("sub-header", "CampaignSecondary"),
-    /health-sub-header__content--secondary/,
+    await renderStory("Components/Page regions/Sub header", "Campaign"),
+    /health-sub-header--campaign/,
   );
-  assert.match(await renderStory("video", "Preview"), /data-src="https:/);
+  assert.match(
+    await renderStory("Components/Video", "Preview"),
+    /data-src="https:/,
+  );
 });
 
 test("header paths and explicitly composed dark navigation resolve", async () => {
   assert.match(
-    await renderStory("header", "Default"),
+    await renderStory("Components/Page regions/Header", "Default"),
     /src="\.\/images\/logo.svg"/,
   );
-  const dark = await renderStory("header", "Dark");
+  const dark = await renderStory("Components/Page regions/Header", "Dark");
   assert.match(dark, /src="\.\/images\/logo--reverse.svg"/);
   assert.match(dark, /au-main-nav--dark/);
 });
 
 test("example images resolve within a Storybook subdirectory", async () => {
-  for (const name of [
-    "00-Intro/home",
-    "00-Intro/products-using-it",
-    "00-Intro/colours-and-variables",
-    "06-Templates/content-page",
-  ]) {
-    const stories = await server.ssrLoadModule(
-      `/storybook/stories/${name}.stories.js`,
-    );
-    const html = stories.default.render(stories.Default.args);
-    const paths = [...html.matchAll(/(?:src|href)="([^"]*\/images\/[^"]+)"/g)];
-    assert.ok(paths.length > 0, `No example images found in ${name}`);
-    for (const [, path] of paths) {
-      const resolved = new URL(path, "https://example.test/guide/iframe.html");
-      assert.ok(
-        resolved.pathname.startsWith("/guide/images/"),
-        `${name}: ${path}`,
-      );
-    }
-  }
+  await Promise.all(
+    [
+      "Home",
+      "Products Using It",
+      "Colours and variables",
+      "Templates/Content Page",
+    ].map(async (title) => {
+      const stories = await getStoryModule(title);
+      const html = stories.default.render(stories.Default.args);
+      const paths = [
+        ...html.matchAll(/(?:src|href)="([^"]*\/images\/[^"]+)"/g),
+      ];
+      assert.ok(paths.length > 0, `No example images found in ${title}`);
+      paths.forEach(([, path]) => {
+        const resolved = new URL(
+          path,
+          "https://example.test/guide/iframe.html",
+        );
+        assert.ok(
+          resolved.pathname.startsWith("/guide/images/"),
+          `${title}: ${path}`,
+        );
+      });
+    }),
+  );
 });
 
 test("component data is supplied by the caller, not by another story's defaults", async () => {
@@ -157,7 +185,7 @@ test("component data is supplied by the caller, not by another story's defaults"
       ratio: 56.25,
     },
   });
-  const second = await renderStory("image", "Border");
+  const second = await renderStory("Components/Image", "Border");
   assert.match(first, /width="400"/);
   assert.match(first, /data-src="\/explicit-image.jpg"/);
   assert.match(second, /width="800"/);
@@ -179,9 +207,7 @@ test("partial registrations are local to each compiled template", () => {
 });
 
 test("content page renders its components with explicit page data", async () => {
-  const stories = await server.ssrLoadModule(
-    "/storybook/stories/06-Templates/content-page.stories.js",
-  );
+  const stories = await getStoryModule("Templates/Content Page");
   const html = stories.default.render(stories.Default.args);
   for (const fragment of [
     "Skip to main content",
@@ -219,7 +245,12 @@ test("content page renders its components with explicit page data", async () => 
     subheader: { title: "Updated page", summary: "Updated summary" },
     image: { url: "/updated.jpg", width: 320, height: 180, ratio: 56.25 },
     inlineReferenceVideo: {
-      image: { url: "/video-preview.jpg", width: 640, height: 360, ratio: 56.25 },
+      image: {
+        url: "/video-preview.jpg",
+        width: 640,
+        height: 360,
+        ratio: 56.25,
+      },
     },
   });
   assert.match(updated, /<h1>Updated page<\/h1>/);
