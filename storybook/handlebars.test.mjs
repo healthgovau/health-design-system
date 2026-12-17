@@ -16,6 +16,9 @@ const { getStory, getStoryModule, renderStory } = await server.ssrLoadModule(
   "/storybook/story-test-utils.js",
 );
 
+/**
+ * Check that new arguments change the rendered card title.
+ */
 test("card story accepts updated title args", async () => {
   const { story: Default } = await getStory("Components/Card", "Default");
   const updated = await renderStory("Components/Card", "Default", {
@@ -28,6 +31,10 @@ test("card story accepts updated title args", async () => {
   );
 });
 
+/**
+ * Check that example image URLs work when Storybook is served from a
+ * subdirectory.
+ */
 test("example images resolve within a Storybook subdirectory", async () => {
   await Promise.all(
     [
@@ -56,6 +63,10 @@ test("example images resolve within a Storybook subdirectory", async () => {
   );
 });
 
+/**
+ * Check that a partial uses the image data passed to it, not another story's
+ * defaults.
+ */
 test("component data is supplied by the caller, not by another story's defaults", async () => {
   const first = compileTemplate("{{> @image image}}")({
     image: {
@@ -71,6 +82,10 @@ test("component data is supplied by the caller, not by another story's defaults"
   assert.match(second, /width="800"/);
 });
 
+/**
+ * Check that registering a partial for one template does not affect other
+ * templates.
+ */
 test("partial registrations are local to each compiled template", () => {
   const render = compileTemplate("{{> @example child}}", {
     "@example": "<strong>{{label}}</strong>",
@@ -86,6 +101,10 @@ test("partial registrations are local to each compiled template", () => {
   );
 });
 
+/**
+ * Check that page overrides reach child components and the quick-exit variant
+ * renders.
+ */
 test("content page passes updated data to its components", async () => {
   const stories = await getStoryModule("Templates/Content Page");
   const updated = stories.default.render({
