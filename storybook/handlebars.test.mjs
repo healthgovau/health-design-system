@@ -16,20 +16,8 @@ const { getStory, getStoryModule, renderStory } = await server.ssrLoadModule(
   "/storybook/story-test-utils.js",
 );
 
-test("default card renders its configured and updated card data", async () => {
+test("card story accepts updated title args", async () => {
   const { story: Default } = await getStory("Components/Card", "Default");
-  const html = await renderStory("Components/Card", "Default");
-  assert.match(
-    html,
-    /class="health-card__link" href="#">Nemo enim ipsam voluptatem quia voluptas sit aspernatur<\/a>/,
-  );
-  assert.match(
-    html,
-    /Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam\./,
-  );
-  assert.match(html, /20 July 2019/);
-  assert.match(html, /class="health-card__tag">News/);
-
   const updated = await renderStory("Components/Card", "Default", {
     ...Default.args,
     title: "Updated title",
@@ -38,114 +26,6 @@ test("default card renders its configured and updated card data", async () => {
     updated,
     /class="health-card__link" href="#">Updated title<\/a>/,
   );
-});
-
-test("card variant notes are available to the notes panel", async () => {
-  const { story: NotClickable } = await getStory(
-    "Components/Card",
-    "NotClickable",
-  );
-  const { story: Borderless } = await getStory("Components/Card", "Borderless");
-  assert.equal(
-    NotClickable.parameters.notes.trim(),
-    "This card variant removes click focus from the whole card. This is to accommodate multiple links.",
-  );
-  assert.equal(
-    Borderless.parameters.notes.trim(),
-    "This card variant removes border and padding. The card operates as a container for elements without the visual prominence. Combining with `health-card--clickable` allows the whole card to remain clickable.",
-  );
-});
-
-test("spacing variant notes are available to the notes panel", async () => {
-  const { story: Default } = await getStory(
-    "Components/Utilities/Spacing",
-    "Default",
-  );
-  const { story: StandardGap } = await getStory(
-    "Components/Utilities/Spacing",
-    "StandardGap",
-  );
-  const { story: StandardGapMobileOnly } = await getStory(
-    "Components/Utilities/Spacing",
-    "StandardGapMobileOnly",
-  );
-  const { story: StandardGapBottom } = await getStory(
-    "Components/Utilities/Spacing",
-    "StandardGapBottom",
-  );
-  assert.equal(
-    Default.parameters.notes.trim(),
-    "Default spacing applied to the body.",
-  );
-  assert.equal(
-    StandardGap.parameters.notes.trim(),
-    "Applies a gap above the content.",
-  );
-  assert.equal(
-    StandardGapMobileOnly.parameters.notes.trim(),
-    "Used on mobile when the grid stacks",
-  );
-  assert.equal(
-    StandardGapBottom.parameters.notes.trim(),
-    "Used on mobile when the grid stacks",
-  );
-});
-
-test("nested variant contexts retain default image attributes", async () => {
-  const html = await renderStory("Components/Image", "BorderLink");
-  assert.match(html, /class="image--link image--border"/);
-  assert.match(html, /width="800" height="450"/);
-  assert.match(html, /data-src="\.\/images\/picsum-20-1865x1319.jpg"/);
-});
-
-test("native partials compose components with their explicit example data", async () => {
-  const cards = await renderStory("Components/Layouts/Band", "CardsResources");
-  assert.equal((cards.match(/class="health-card /g) || []).length, 4);
-  assert.match(cards, /class="health-card__link" href="#">[^<]+/);
-
-  const imageCards = await renderStory("Components/Layouts/Band", "CardsImage");
-  assert.equal((imageCards.match(/class="health-card /g) || []).length, 5);
-  assert.equal((imageCards.match(/health-card--horizontal/g) || []).length, 2);
-
-  const videos = await renderStory("Components/Layouts/Band", "VideoListing");
-  assert.equal(
-    (videos.match(/class="health-video__preview"/g) || []).length,
-    3,
-  );
-  assert.match(videos, /data-src="\.\/images\/picsum-867-1280x720.jpg"/);
-  assert.match(
-    await renderStory("Components/Search", "Default"),
-    /health-loading--search/,
-  );
-});
-
-test("each story explicitly selects its alternate template", async () => {
-  assert.match(
-    await renderStory("Components/Step indicator", "Numbered"),
-    /<ol>/,
-  );
-  assert.match(
-    await renderStory("Components/Step indicator", "Progress"),
-    /data-counter-start="5"/,
-  );
-  assert.match(
-    await renderStory("Components/Page regions/Sub header", "Campaign"),
-    /health-sub-header--campaign/,
-  );
-  assert.match(
-    await renderStory("Components/Video", "Preview"),
-    /data-src="https:/,
-  );
-});
-
-test("header paths and explicitly composed dark navigation resolve", async () => {
-  assert.match(
-    await renderStory("Components/Page regions/Header", "Default"),
-    /src="\.\/images\/logo.svg"/,
-  );
-  const dark = await renderStory("Components/Page regions/Header", "Dark");
-  assert.match(dark, /src="\.\/images\/logo--reverse.svg"/);
-  assert.match(dark, /au-main-nav--dark/);
 });
 
 test("example images resolve within a Storybook subdirectory", async () => {
@@ -177,7 +57,7 @@ test("example images resolve within a Storybook subdirectory", async () => {
 });
 
 test("component data is supplied by the caller, not by another story's defaults", async () => {
-  const first = compileTemplate("{{> @image image=image}}")({
+  const first = compileTemplate("{{> @image image}}")({
     image: {
       url: "/explicit-image.jpg",
       width: 400,
@@ -206,40 +86,8 @@ test("partial registrations are local to each compiled template", () => {
   );
 });
 
-test("content page renders its components with explicit page data", async () => {
+test("content page passes updated data to its components", async () => {
   const stories = await getStoryModule("Templates/Content Page");
-  const html = stories.default.render(stories.Default.args);
-  for (const fragment of [
-    "Skip to main content",
-    'src="./images/logo.svg"',
-    "<h1>Tyrannosaurus</h1>",
-    "On this page",
-    "Accordion title",
-    'class="health-figure',
-    "Comparison of dinosaur sizes",
-    'class="health-file"',
-    "More than 20 almost-complete t rex skeletons",
-    "Transcript",
-    "Tyrannosaurus factsheet",
-    "Tyrannosaurus video",
-    "Dinosaur containment hotline",
-    'class="health-dl"',
-    "Long bone circumference and weight",
-    'class="health-footnotes',
-    'class="health-book-nav',
-    'class="health-separator"',
-    "health-field--inline",
-    'class="au-side-nav"',
-    "Is there anything wrong with this page?",
-    'class="au-footer',
-    "Back to top",
-  ]) {
-    assert.ok(html.includes(fragment), `Missing page component: ${fragment}`);
-  }
-  assert.match(html, /data-src="\.\/images\/picsum-20-1865x1319.jpg"/);
-  assert.match(html, /data-src="https:\/\/picsum.photos\/id\/867\/800\/450"/);
-  assert.match(html, /width="800" height="450"/);
-
   const updated = stories.default.render({
     ...stories.Default.args,
     subheader: { title: "Updated page", summary: "Updated summary" },

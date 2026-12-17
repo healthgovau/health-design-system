@@ -41,7 +41,7 @@ export const Video = {
   args: {
     image: {
       link: true,
-      url: "/images/picsum-867-800x450.jpg",
+      url: "./images/picsum-867-800x450.jpg",
       ratio: 56.25,
       modifier: "image--link image--border",
       width: 800,

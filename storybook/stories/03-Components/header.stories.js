@@ -65,6 +65,7 @@ export const Dark = {
   tags: ["wip"],
   args: {
     ...Default.args,
+    image: "DoHCrest-white.png",
   },
   render: (args) => {
     const template = compileTemplate(headerDarkTemplate);
