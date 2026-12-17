@@ -51,22 +51,22 @@ This runs the Playwright tests and updates screenshots for all configured
 projects. Reference images are stored in `playwright/reference_images/`.
 Review the changed images before committing them; only update references when
 the new appearance is intentional. Make sure the reference URL serves the
-approved appearance, rather than the version under test. If Fractal is not
-already running locally on port 3000, the runner prompts to start it first.
+approved appearance, rather than the version under test. If Storybook is not
+already running locally on port 6006, the runner prompts to start it first.
 
 ```sh
 npm run playwright:run
 ```
 
-To run a specific spec or project, pass Playwright CLI options through npm. For
-example:
+To run a specific spec or test, pass Playwright CLI arguments through npm:
 
 ```sh
-npm run playwright:run -- playwright/tests/pages.spec.js --project=chromium
+npm run playwright:run -- tooltip.spec.js
+npm run playwright:run -- --grep "Tooltip"
 ```
 
-The configured projects are `chromium` and `Mobile Chrome`. Each project has
-its own screenshot baselines.
+The same arguments work with `playwright:reference` when updating selected
+reference screenshots.
 
 Open the HTML report after a run:
 

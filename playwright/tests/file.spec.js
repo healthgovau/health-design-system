@@ -7,8 +7,8 @@ const viewport = {
 
 const components = [
   {
+    id: "components-file--default",
     description: "File",
-    path: "/components/preview/file",
     file: "file.webp",
     viewport,
   },
