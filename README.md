@@ -95,7 +95,7 @@ The HDS CLI is available when HDS is installed as an npm package.
 | `npx healthds build-guide` | Create the HTML Style Guide in `hds_style_guide` in the current directory. |
 | `npx healthds help` | Display command usage information. |
 
-## Develop HDS
+## HDS Development
 
 ### Set up the project
 
@@ -136,22 +136,6 @@ The HDS uses [Gulp](https://gulpjs.com/) to compile CSS and JavaScript into `bui
 ```sh
 npm run gulp
 ```
-
-### Run tests
-
-Run the ESLint configuration test:
-
-```sh
-node --test tests/eslint.test.mjs
-```
-
-Run the Storybook and Handlebars tests:
-
-```sh
-npm run storybook:test
-```
-
-ESLint uses an Airbnb-compatible flat configuration with Prettier formatting.
 
 ## Project structure
 
@@ -221,7 +205,27 @@ Publish the package:
 BROWSER=wslview npm publish
 ```
 
-## Regression testing
+## Run tests
+
+### Linting
+
+Run the ESLint configuration test:
+
+```sh
+node --test tests/eslint.test.mjs
+```
+
+### Storybook and Handlebars
+
+Run the Storybook and Handlebars tests:
+
+```sh
+npm run storybook:test
+```
+
+ESLint uses an Airbnb-compatible flat configuration with Prettier formatting.
+
+### Visual regression tests
 
 Visual regression testing is performed using a curated set of reference images. Testing is performed using the Playwright framework.
 
@@ -231,7 +235,14 @@ Visual regression testing is performed using a curated set of reference images. 
     ```
 2. Run the tests to compare against the reference images.
     ```sh
+    # Run all tests.
     npm run playwright:run
+
+    # Run individual test.
+    npm run playwright:run -- tooltip.spec.js
+
+    # Run all tests with matching test name.
+    npm run playwright:run -- --grep "Tool"
     ```
 3. View test results.
     ```sh
@@ -239,5 +250,12 @@ Visual regression testing is performed using a curated set of reference images. 
     ```
 4. Update reference images. If you have made deliberate changes to the HDS you will need to update the reference images to include those changes.
     ```sh
+    # Update all reference images.
     npm run playwright:reference
+
+    # Update references images for an individual test.
+    npm run playwright:reference -- tooltip.spec.js
+
+    # Update references images with matching test name.
+    npm run playwright:reference -- --grep "Tool"
     ```
