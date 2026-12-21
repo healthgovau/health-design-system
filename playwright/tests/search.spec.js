@@ -7,8 +7,8 @@ const viewport = {
 
 const components = [
   {
+    id: "components-search--default",
     description: "Search",
-    path: "/components/preview/search",
     file: "search.webp",
     viewport,
   },

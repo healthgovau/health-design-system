@@ -10,13 +10,14 @@ var health = health || {};
    *   The area to look for the links, in a jQuery selector.
    */
   health.inpagenav = function (selector) {
-    if (typeof $.fn.anchorific !== 'undefined') {
-      $(selector).anchorific({
-        navigation: '.au-inpage-nav-links',
-        headers: 'h2',
+    if (typeof $.fn.anchorific !== "undefined") {
+      var config = {
+        navigation: ".au-inpage-nav-links",
+        headers: "h2",
         anchorText: false,
         spy: false
-      });
+      };
+      $(selector).anchorific(config);
     }
   };
 })(jQuery);

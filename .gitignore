@@ -23,5 +23,9 @@ source/sass/vendors/govau-ds.scss
 /playwright/report
 /playwright/test-results/
 
-# Static style guide build files.
+# Storybook proof of concept build.
+/storybook-static/
+debug-storybook.log
+
+# Build output.
 /dist
