@@ -2,10 +2,10 @@
   "name": "@health.gov.au/health-design-system",
   "author": "Australian Government Department of Health and Aged Care <enquiries@health.gov.au> (https://www.health.gov.au)",
   "description": "Design system for health.gov.au and related products.",
-  "version": "4.0.0-beta.1",
+  "version": "4.0.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/healthgovau/health-design-system.git"
+    "url": "git+https://github.com/healthgovau/health-design-system.git"
   },
   "license": "GNU GENERAL PUBLIC LICENSE v3",
   "bugs": {
@@ -13,7 +13,7 @@
   },
   "main": "index.js",
   "bin": {
-    "healthds": "./bin/cli.js"
+    "healthds": "bin/cli.js"
   },
   "devDependencies": {
     "@babel/core": "^8.1.2",
