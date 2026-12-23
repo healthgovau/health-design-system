@@ -1,0 +1,16 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{a as n,hn as r,i,mn as a,r as o,t as s}from"./decorators-B9yiY0Bw.js";var c=t({Default:()=>u,Flush:()=>d,__namedExportsOrder:()=>f,default:()=>l}),l,u,d,f;function p(){return(p=e((()=>{n(),o(),r(),l={title:`Components/Accordion Group`,decorators:[s],render:e=>i(a)(e),argTypes:{modifier:{control:`text`},title:{control:`text`},content:{control:`text`}}},u={args:{title:`Accordion title`,content:`Contents of the accordion body. Duis lacinia sed mi ornare <a href='#'>vulputate</a>. Nam dictum eros at orci finibus, quis porttitor ante viverra. Proin et posuere urna, ut placerat nulla. Nam iaculis commodo nulla, at eleifend urna rutrum at. Mauris id aliquet nibh, et porta quam. Cras iaculis lorem eget faucibus consectetur. Ut nec scelerisque tortor. Pellentesque consectetur massa sapien, non mattis justo hendrerit a. Nunc pulvinar nibh ut lectus lacinia pharetra.`,modifier:``}},d={args:{...u.args,title:`Accordion group flush variant`,content:`This accordion group removes spacing between each accordion.<br><br>Duis lacinia sed mi ornare vulputate. Nam dictum eros at orci finibus, quis porttitor ante viverra. Proin et posuere urna, ut placerat nulla. Nam iaculis commodo nulla, at eleifend urna rutrum at. Mauris id aliquet nibh,    et porta quam. Cras iaculis lorem eget faucibus consectetur. Ut nec scelerisque tortor. Pellentesque consectetur    massa sapien, non mattis justo hendrerit a. Nunc pulvinar nibh ut lectus`,modifier:`au-accordion-group--flush`}},f=[`Default`,`Flush`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  args: {
+    title: "Accordion title",
+    content:
+      "Contents of the accordion body. Duis lacinia sed mi ornare <a href='#'>vulputate</a>. Nam dictum eros at orci finibus, quis porttitor ante viverra. Proin et posuere urna, ut placerat nulla. Nam iaculis commodo nulla, at eleifend urna rutrum at. Mauris id aliquet nibh, et porta quam. Cras iaculis lorem eget faucibus consectetur. Ut nec scelerisque tortor. Pellentesque consectetur massa sapien, non mattis justo hendrerit a. Nunc pulvinar nibh ut lectus lacinia pharetra.",
+    modifier: "",
+  },
+}`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: {
+    ...Default.args,
+    title: "Accordion group flush variant",
+    content:
+      "This accordion group removes spacing between each accordion.<br><br>Duis lacinia sed mi ornare vulputate. Nam dictum eros at orci finibus, quis porttitor ante viverra. Proin et posuere urna, ut placerat nulla. Nam iaculis commodo nulla, at eleifend urna rutrum at. Mauris id aliquet nibh,    et porta quam. Cras iaculis lorem eget faucibus consectetur. Ut nec scelerisque tortor. Pellentesque consectetur    massa sapien, non mattis justo hendrerit a. Nunc pulvinar nibh ut lectus",
+    modifier: "au-accordion-group--flush",
+  },
+}`,...d.parameters?.docs?.source}}}})))()}export{c as n,p as r,u as t};

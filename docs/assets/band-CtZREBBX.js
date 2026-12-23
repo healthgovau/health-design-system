@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,I as n,S as r,a as i,l as a}from"./blocks-Qci7bmH8.js";import{c as o,l as s}from"./band.stories-D7p_nq1m.js";function c(e){let t={h1:`h1`,p:`p`,strong:`strong`,...n(),...e.components};return u.jsxs(u.Fragment,{children:[u.jsx(i,{of:o}),`
+`,u.jsx(t.h1,{id:`bands`,children:`Bands`}),`
+`,u.jsx(t.p,{children:u.jsx(t.strong,{children:`Group components on full width landing pages`})}),`
+`,u.jsx(t.p,{children:`Landing pages are made up of several bands that provide a snapshot into further information. For example a Latest news band with the latest 3 news items.`})]})}function l(e={}){let{wrapper:t}={...n(),...e.components};return t?u.jsx(t,{...e,children:u.jsx(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=r(),t(),a(),s()})))()}d();export{l as default};

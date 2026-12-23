@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,I as n,S as r,a as i,l as a}from"./blocks-Qci7bmH8.js";import{n as o,t as s}from"./radios.stories-DXQnuvha.js";function c(e){let t={a:`a`,h1:`h1`,p:`p`,...n(),...e.components};return u.jsxs(u.Fragment,{children:[u.jsx(i,{of:o}),`
+`,u.jsx(t.h1,{id:`radio-buttons`,children:`Radio buttons`}),`
+`,u.jsxs(t.p,{children:[`⭐ `,u.jsx(t.a,{href:`https://gold.designsystemau.org/components/control-input/`,rel:`nofollow`,children:`Design System Control Input`})]})]})}function l(e={}){let{wrapper:t}={...n(),...e.components};return t?u.jsx(t,{...e,children:u.jsx(c,{...e})}):c(e)}var u;function d(){return(d=e((()=>{u=r(),t(),a(),s()})))()}d();export{l as default};

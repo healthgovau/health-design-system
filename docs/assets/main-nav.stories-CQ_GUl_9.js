@@ -1,0 +1,109 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{K as n,a as r,i,n as a,q as o,r as s}from"./decorators-B9yiY0Bw.js";var c;function l(){return(l=e((()=>{c=`<nav class="au-main-nav au-main-nav--dropdown au-main-nav--dropdown-columns" aria-label="main">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div id="main-nav-default" class="au-main-nav__content">
+          <button aria-controls="main-nav-default" class="au-main-nav__toggle au-main-nav__toggle--open" onclick="return AU.mainNav.Toggle( this )">
+            <span class="svg-inline--fa fa-fw">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"></path></svg>
+            </span>
+            Menu
+          </button>
+          <button class="au-main-nav__toggle au-main-nav__toggle--search au-main-nav__toggle--open">
+            <span class="svg-inline--fa fa-fw au-main-nav__toggle--search__closed">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
+            </span>
+            <span class="svg-inline--fa fa-fw au-main-nav__toggle--search__open">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"></path></svg>
+            </span>
+            Search
+          </button>
+          <div class="au-main-nav__menu">
+            <div class="au-main-nav__menu-inner">
+              <div class="au-main-nav__focus-trap-top"></div>
+              <button aria-controls="main-nav-default" class="au-main-nav__toggle au-main-nav__toggle--close"
+                onclick="return AU.mainNav.Toggle( this )">
+                <span class="svg-inline--fa fa-fw">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"></path></svg>
+                </span>
+                Close
+              </button>
+              <ul class="au-link-list">
+                <li class="active"><a href="#" aria-current="page">Home</a></li>
+                <li class="au-main-nav__dropdown-control">
+                  <a href="#">Dinosaurs</a>
+                  <div class="au-main-nav__dropdown">
+                    <ul class="au-link-list">
+                      <li><a href="#">Facilis perferendis</a></li>
+                      <li><a href="#">Molestias aperiam, velit corporis</a></li>
+                      <li><a href="#">Earum exercitationem recusandae inventore</a></li>
+                      <li><a href="#">Repudiandae animi</a></li>
+                      <li><a href="#">Fugiat blanditiis consectetur</a>
+                    </ul>
+                  </div>
+                </li>
+                <li class="au-main-nav__dropdown-control">
+                  <a href="landing-page-2.html">Interesting facts</a>
+                  <div class="au-main-nav__dropdown">
+                    <ul class="au-link-list">
+                      <li><a href="#">Earum exercitationem recusandae inventore</a></li>
+                      <li><a href="#">Repudiandae animi</a></li>
+                      <li><a href="#">Fugiat blanditiis consectetur</a>
+                      <li><a href="#">Lorem, ipsum dolor sit amet</a></li>
+                      <li><a href="#">Ihil laborum explicabo similique non</a></li>
+                      <li><a href="#">Facilis perferendis</a></li>
+                      <li><a href="#">Molestias aperiam, velit corporis</a></li>
+                      <li><a href="#">Earum exercitationem recusandae inventore</a></li>
+                      <li><a href="#">Repudiandae animi</a></li>
+                      <li><a href="#">Fugiat blanditiis consectetur</a>
+                    </ul>
+                  </div>
+                </li>
+                <li class="au-main-nav__dropdown-control">
+                  <a href="landing-page-2.html">Resources</a>
+                  <div class="au-main-nav__dropdown">
+                    <ul class="au-link-list">
+                      <li><a href="#">Ihil laborum explicabo similique non</a></li>
+                      <li><a href="#">Facilis perferendis</a></li>
+                      <li><a href="#">Molestias aperiam, velit corporis</a></li>
+                      <li><a href="#">Earum exercitationem recusandae inventore</a></li>
+                      <li><a href="#">Repudiandae animi</a></li>
+                      <li><a href="#">Fugiat blanditiis consectetur</a>
+                      <li><a href="#">Lorem, ipsum dolor sit amet</a></li>
+                      <li><a href="#">Ihil laborum explicabo similique non</a></li>
+                      <li><a href="#">Facilis perferendis</a></li>
+                      <li><a href="#">Molestias aperiam, velit corporis</a></li>
+                      <li><a href="#">Earum exercitationem recusandae inventore</a></li>
+                      <li><a href="#">Repudiandae animi</a></li>
+                      <li><a href="#">Fugiat blanditiis consectetur</a>
+                    </ul>
+                  </div>
+                </li>
+              </ul>
+              <div class="au-main-nav__focus-trap-bottom"></div>
+            </div>
+          </div>
+          <div class="au-main-nav__overlay" aria-controls="main-nav-default" onclick="return AU.mainNav.Toggle( this )">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>`})))()}var u=t({Dark:()=>m,Default:()=>f,DropDown:()=>p,__namedExportsOrder:()=>h,default:()=>d}),d,f,p,m,h;function g(){return(g=e((()=>{r(),s(),n(),l(),d={title:`Components/Navigation/Main navigation`,parameters:{layout:`fullscreen`},decorators:[a],render:e=>i(o)(e)},f={args:{title:`Search this website`}},p={args:{...f.args},render:e=>i(c)(e)},m={args:{...f.args,modifier:`au-main-nav--dark`}},h=[`Default`,`DropDown`,`Dark`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: {
+    title: "Search this website",
+  },
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: {
+    ...Default.args,
+  },
+  render: (args) => {
+    const template = compileTemplate(mainNavDropDownTemplate);
+    return template(args);
+  },
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: {
+    ...Default.args,
+    modifier: "au-main-nav--dark",
+  },
+}`,...m.parameters?.docs?.source}}}})))()}export{u as n,g as t};
